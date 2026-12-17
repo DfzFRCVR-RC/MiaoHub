@@ -67,12 +67,12 @@ class RemoteFileTools {
   /// 列出目录。
   Future<({List<({String name, String path, bool isDir, int size})> entries, bool denied})>
       listDir(String path) async {
-    if (!config.allowFileRead) return (entries: const [], denied: true);
+    if (!config.allowFileRead) return (entries: <({String name, String path, bool isDir, int size})>[], denied: true);
     final remote = _resolve(path);
     final r = await runtime.exec(
       "if [ -d ${_q(remote)} ]; then find ${_q(remote)} -maxdepth 1 -mindepth 1 -printf '%f\\t%y\\t%s\\n' 2>/dev/null | head -200; else echo __MISSING__; fi",
     );
-    if (r.out.trim() == '__MISSING__') return (entries: const [], denied: false);
+    if (r.out.trim() == '__MISSING__') return (entries: <({String name, String path, bool isDir, int size})>[], denied: false);
     final entries = <({String name, String path, bool isDir, int size})>[];
     for (final line in const LineSplitter().convert(r.out)) {
       final parts = line.split('\t');
@@ -89,7 +89,7 @@ class RemoteFileTools {
 
   /// 在远端查找匹配文件（glob 简化版：find -name）。
   Future<({List<String> paths, bool denied})> glob(String pattern, {String? root}) async {
-    if (!config.allowFileRead) return (paths: const [], denied: true);
+    if (!config.allowFileRead) return (paths: <String>[], denied: true);
     final rootDir = root ?? (config.defaultCwd.isEmpty ? '.' : config.defaultCwd);
     final base = _resolve(rootDir);
     final r = await runtime.exec(
@@ -104,7 +104,7 @@ class RemoteFileTools {
   /// 远端 grep。
   Future<({List<({String path, int line, String text})> matches, bool denied})>
       grep(String pattern, {String? root}) async {
-    if (!config.allowFileRead) return (matches: const [], denied: true);
+    if (!config.allowFileRead) return (matches: <({String path, int line, String text})>[], denied: true);
     final rootDir = root ?? (config.defaultCwd.isEmpty ? '.' : config.defaultCwd);
     final base = _resolve(rootDir);
     final r = await runtime.exec(
