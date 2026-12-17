@@ -1,3 +1,14 @@
+# MiaoHub
+
+> 基于 [Chevey339/kelivo](https://github.com/Chevey339/kelivo) 的 Android LLM Agent 改版。
+>
+> **本改版要点：**
+> - 品牌：MiaoHub，包名 `miaowu.miaohub.app`，应用图标取自 `miaoapi` 站点 logo。
+> - 默认 AI 提供商只保留 **MiaoAPI**（`https://miaoapi.ciyo.kdns.fr/v1`），走原生内置锁定：不能删除，地址可一键恢复默认。
+> - 工作区新增 **SSH 工作区**类型：创建时可选本地 / 导入文件夹 / SSH；SSH 配置页支持主机、端口、用户名、密码或公私钥、允许地址白名单与执行/读写/网络权限开关。内置纯 Dart SSH 引擎（`dartssh2`），无需在工作区环境里手动下载 openssh。
+> - 移除了环境依赖里的 SSH 工具下载项。
+> - 自定义颜色：调色板新增 RikkaHub / FlClash 的 8 枚预选强调色。
+
 <div align="center">
 
 <img src="assets/app_icon.png" alt="MiaoHub" width="112" />
