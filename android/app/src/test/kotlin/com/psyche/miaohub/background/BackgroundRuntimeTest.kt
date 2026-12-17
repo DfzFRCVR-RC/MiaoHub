@@ -1,4 +1,4 @@
-package com.psyche.kelivo.background
+package miaowu.miaohub.app.background
 
 import android.app.Activity
 import android.app.AppOpsManager
@@ -11,10 +11,10 @@ import android.os.Looper
 import android.os.PowerManager
 import android.view.View
 import android.widget.LinearLayout
-import com.psyche.kelivo.KelivoApplication
-import com.psyche.kelivo.DeviceLocalToolsHandler
+import miaowu.miaohub.app.MiaoHubApplication
+import miaowu.miaohub.app.DeviceLocalToolsHandler
 import org.json.JSONObject
-import com.psyche.kelivo.workspace.WorkspacePlugin
+import miaowu.miaohub.app.workspace.WorkspacePlugin
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.StandardMethodCodec
@@ -35,7 +35,7 @@ import java.nio.ByteBuffer
 import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28], application = KelivoApplication::class)
+@Config(sdk = [28], application = MiaoHubApplication::class)
 class BackgroundRuntimeTest {
     private class Messenger : BinaryMessenger {
         val handlers = mutableMapOf<String, BinaryMessenger.BinaryMessageHandler>()
@@ -61,7 +61,7 @@ class BackgroundRuntimeTest {
         }
     }
 
-    private val app get() = RuntimeEnvironment.getApplication() as KelivoApplication
+    private val app get() = RuntimeEnvironment.getApplication() as MiaoHubApplication
 
     @Test fun grantedScreenTimeToolRunsAfterItsActivityIsDestroyed() {
         val messenger = Messenger()

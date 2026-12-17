@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package miaowu.miaohub.app
 
 import android.content.ComponentName
 import android.content.Intent

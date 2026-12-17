@@ -1,4 +1,4 @@
-package com.psyche.kelivo.workspace
+package miaowu.miaohub.app.workspace
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

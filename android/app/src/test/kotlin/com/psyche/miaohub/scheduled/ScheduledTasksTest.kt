@@ -1,8 +1,8 @@
-package com.psyche.kelivo.scheduled
+package miaowu.miaohub.app.scheduled
 
 import android.app.AlarmManager
 import android.content.Context
-import com.psyche.kelivo.KelivoApplication
+import miaowu.miaohub.app.MiaoHubApplication
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.StandardMethodCodec
@@ -19,7 +19,7 @@ import java.nio.ByteBuffer
 import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28], application = KelivoApplication::class)
+@Config(sdk = [28], application = MiaoHubApplication::class)
 class ScheduledTasksTest {
     private class Messenger : BinaryMessenger {
         var handler: BinaryMessenger.BinaryMessageHandler? = null
@@ -37,8 +37,8 @@ class ScheduledTasksTest {
             return result
         }
     }
-    private val app get() = RuntimeEnvironment.getApplication() as KelivoApplication
-    private val prefs get() = app.getSharedPreferences("kelivo_scheduled_tasks", Context.MODE_PRIVATE)
+    private val app get() = RuntimeEnvironment.getApplication() as MiaoHubApplication
+    private val prefs get() = app.getSharedPreferences("miaohub_scheduled_tasks", Context.MODE_PRIVATE)
     private fun task(id: String = "a", enabled: Boolean = true) = mapOf(
         "id" to id, "name" to "Morning", "prompt" to "Hello", "assistantId" to "assistant",
         "hour" to 8, "minute" to 0, "weekdays" to (1..7).toList(), "enabled" to enabled,

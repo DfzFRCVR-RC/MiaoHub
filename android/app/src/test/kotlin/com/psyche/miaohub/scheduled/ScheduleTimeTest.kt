@@ -1,4 +1,4 @@
-package com.psyche.kelivo.scheduled
+package miaowu.miaohub.app.scheduled
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

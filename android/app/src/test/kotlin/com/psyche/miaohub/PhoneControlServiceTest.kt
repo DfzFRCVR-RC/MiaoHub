@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package miaowu.miaohub.app
 
 import android.app.Application
 import android.accessibilityservice.AccessibilityService

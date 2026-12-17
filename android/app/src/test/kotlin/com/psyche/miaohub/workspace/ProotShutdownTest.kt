@@ -1,4 +1,4 @@
-package com.psyche.kelivo.workspace
+package miaowu.miaohub.app.workspace
 
 import org.junit.Assert.*
 import org.junit.Rule

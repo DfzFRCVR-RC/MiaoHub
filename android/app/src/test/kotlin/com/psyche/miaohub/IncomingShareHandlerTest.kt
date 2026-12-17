@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package miaowu.miaohub.app
 
 import android.content.ClipData
 import android.content.ContentProvider
@@ -195,7 +195,7 @@ class IncomingShareHandlerTest {
     }
 
     @Test fun acceptsPublicFileUrisButNotAppPrivateFiles() {
-        val external = File.createTempFile("kelivo-share", ".zip")
+        val external = File.createTempFile("miaohub-share", ".zip")
         try {
             external.writeText("public bytes")
             val payload = IncomingShareHandler.copyShare(context, share(Uri.fromFile(external)), output, "test")

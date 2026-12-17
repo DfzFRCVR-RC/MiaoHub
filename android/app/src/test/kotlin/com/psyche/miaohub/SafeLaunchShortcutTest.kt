@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package miaowu.miaohub.app
 
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall

@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package miaowu.miaohub.app
 
 import android.content.Intent
 import android.net.Uri
@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicReference
 @Config(
     sdk = [35],
     manifest = Config.NONE,
-    application = KelivoApplication::class,
+    application = MiaoHubApplication::class,
     shadows = [FileSaveEngineHandoffTest.NativeBoundary::class, FileSaveEngineHandoffTest.Loader::class],
 )
 class FileSaveLifecycleTest {
@@ -52,7 +52,7 @@ class FileSaveLifecycleTest {
     @After fun tearDown() {
         if (!destroyed) destroy()
         directory.deleteRecursively()
-        (activity.application as KelivoApplication).engine.destroy()
+        (activity.application as MiaoHubApplication).engine.destroy()
         FlutterInjector.reset()
     }
 

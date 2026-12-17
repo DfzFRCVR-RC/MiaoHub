@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package miaowu.miaohub.app
 
 import android.app.Activity
 import android.app.Instrumentation
@@ -53,7 +53,7 @@ import java.util.concurrent.atomic.AtomicReference
 @Config(
     sdk = [35],
     manifest = Config.NONE,
-    application = KelivoApplication::class,
+    application = MiaoHubApplication::class,
     shadows = [FileSaveEngineHandoffTest.NativeBoundary::class, FileSaveEngineHandoffTest.Loader::class],
 )
 class FileSaveEngineHandoffTest {
@@ -151,7 +151,7 @@ class FileSaveEngineHandoffTest {
     }
 
     @After fun tearDown() {
-        val application = activities.firstOrNull()?.get()?.application as? KelivoApplication
+        val application = activities.firstOrNull()?.get()?.application as? MiaoHubApplication
         activities.reversed().forEach { it.destroy() }
         if (application?.hasEngine == true) application.engine.destroy()
         FlutterInjector.reset()
@@ -190,9 +190,9 @@ class FileSaveEngineHandoffTest {
     @Test fun replacementActivityCanSaveAfterPreviousActivityIsDestroyed() {
         val previous = createActivity()
         assertSavePickerWorks(previous.get())
-        val engine = (previous.get().application as KelivoApplication).engine
+        val engine = (previous.get().application as MiaoHubApplication).engine
         val replacement = createActivity()
-        assertSame(engine, (replacement.get().application as KelivoApplication).engine)
+        assertSame(engine, (replacement.get().application as MiaoHubApplication).engine)
         assertSavePickerWorks(replacement.get())
 
         previous.destroy()
@@ -334,19 +334,19 @@ class FileSaveEngineHandoffTest {
 
     @Test fun activityCanSaveWhenReopenedOnTheRetainedEngine() {
         val previous = createActivity()
-        val engine = (previous.get().application as KelivoApplication).engine
+        val engine = (previous.get().application as MiaoHubApplication).engine
         previous.destroy()
         activities.remove(previous)
 
         val replacement = createActivity()
-        assertSame(engine, (replacement.get().application as KelivoApplication).engine)
+        assertSame(engine, (replacement.get().application as MiaoHubApplication).engine)
         assertSavePickerWorks(replacement.get())
     }
 
     @Test
     @Config(shadows = [FileViewerInstrumentation::class])
     fun openWithLaunchesWorkspaceApkAfterActivityReopens() {
-        val application = RuntimeEnvironment.getApplication() as KelivoApplication
+        val application = RuntimeEnvironment.getApplication() as MiaoHubApplication
         val launches = Shadow.extract<FileViewerInstrumentation>(InstrumentationRegistry.getInstrumentation())
         // The test loader disables generated plugin registration.
         application.engine.plugins.add(OpenFilePlugin())

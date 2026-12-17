@@ -1,4 +1,4 @@
-package com.psyche.kelivo.workspace
+package miaowu.miaohub.app.workspace
 
 import android.os.Looper
 import io.flutter.plugin.common.EventChannel
