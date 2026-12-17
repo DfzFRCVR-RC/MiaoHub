@@ -31,6 +31,7 @@ import 'tool_run_registry.dart';
 import 'workspace_paths.dart';
 import 'workspace_runtime.dart';
 import 'ssh_workspace_runtime.dart';
+import 'remote_file_tools.dart';
 import 'workspace_runtime.dart';
 import 'ssh_workspace_runtime.dart';
 import 'desktop_shell.dart';
@@ -569,6 +570,12 @@ class WorkspaceToolsService {
       ToolCallCancellation.current?.throwIfCancelled();
       await ctx.paths.refreshExternalMounts();
       ToolCallCancellation.current?.throwIfCancelled();
+      // SSH 工作区：文件类工具全部在远端主机执行。
+      if (ctx.runtimeOverride is SshWorkspaceRuntime &&
+          const {'read_file', 'write_file', 'edit_file', 'list_dir', 'glob', 'grep'}
+              .contains(name)) {
+        return _handleRemoteFile(ctx, name, args);
+      }
       switch (name) {
         case 'shell':
           return await _handleShell(
@@ -1435,6 +1442,101 @@ class WorkspaceToolsService {
       await touchLastUsed?.call(ctx.workspace.id);
     } catch (e) {
       debugPrint('Failed to mark workspace tools used: $e');
+    }
+  }
+
+  /// SSH 工作区的远端文件工具：read/write/edit/list/glob/grep 全在远端执行。
+  Future<Object?> _handleRemoteFile(
+    WorkspaceToolContext ctx,
+    String name,
+    Map<String, dynamic> args,
+  ) async {
+    final runtime = ctx.runtimeOverride as SshWorkspaceRuntime;
+    final tools = RemoteFileTools(runtime.config, runtime);
+    final path = _stringArg(args, 'path');
+    try {
+      late final String content;
+      late final Map<String, dynamic> meta;
+      switch (name) {
+        case 'read_file':
+          final r = await tools.readFile(
+            path,
+            offset: _intArg(args, 'offset'),
+            limit: _intArg(args, 'limit'),
+          );
+          if (r.denied) {
+            return _errorResult(tool: name, error: 'permission_denied', message: '远端读取权限已关闭');
+          }
+          content = r.text;
+          meta = WorkspaceToolMetadata(
+            tool: name, status: 'ok', path: path,
+          ).toJson();
+          await _markToolsUsed(ctx, conversationId: ctx.conversationId, status: 'ok');
+          break;
+        case 'write_file':
+          final text = _stringArg(args, 'content');
+          final r = await tools.writeFile(path, text);
+          if (r.denied) {
+            return _errorResult(tool: name, error: 'permission_denied', message: '远端写入权限已关闭');
+          }
+          content = 'wrote ${r.bytes} bytes (remote)';
+          meta = WorkspaceToolMetadata(tool: name, status: 'ok', path: path).toJson();
+          await _markToolsUsed(ctx, conversationId: ctx.conversationId, status: 'ok');
+          break;
+        case 'list_dir':
+          final r = await tools.listDir(path.isEmpty ? '.' : path);
+          if (r.denied) {
+            return _errorResult(tool: name, error: 'permission_denied', message: '远端读取权限已关闭');
+          }
+          content = jsonEncode(r.entries
+              .map((e) => {'name': e.name, 'path': e.path, 'isDir': e.isDir, 'size': e.size})
+              .toList());
+          meta = WorkspaceToolMetadata(tool: name, status: 'ok', path: path).toJson();
+          break;
+        case 'glob':
+          final r = await tools.glob(_stringArg(args, 'pattern'), root: path.isEmpty ? null : path);
+          if (r.denied) {
+            return _errorResult(tool: name, error: 'permission_denied', message: '远端读取权限已关闭');
+          }
+          content = jsonEncode(r.paths);
+          meta = WorkspaceToolMetadata(tool: name, status: 'ok').toJson();
+          break;
+        case 'grep':
+          final r = await tools.grep(
+            _stringArg(args, 'pattern'),
+            root: _stringArg(args, 'path').isEmpty ? null : _stringArg(args, 'path'),
+          );
+          if (r.denied) {
+            return _errorResult(tool: name, error: 'permission_denied', message: '远端读取权限已关闭');
+          }
+          content = jsonEncode(r.matches
+              .map((m) => {'path': m.path, 'line': m.line, 'text': m.text})
+              .toList());
+          meta = WorkspaceToolMetadata(tool: name, status: 'ok').toJson();
+          break;
+        case 'edit_file':
+          // 远端 edit：先读后写（简单替换策略）。
+          final oldText = _stringArg(args, 'old_text');
+          final newText = _stringArg(args, 'new_text');
+          final read = await tools.readFile(path);
+          if (read.denied) {
+            return _errorResult(tool: name, error: 'permission_denied', message: '远端权限已关闭');
+          }
+          final updated = read.text.replaceAll(oldText, newText);
+          final wr = await tools.writeFile(path, updated);
+          if (wr.denied) {
+            return _errorResult(tool: name, error: 'permission_denied', message: '远端写入权限已关闭');
+          }
+          content = 'edited remote file: $path';
+          meta = WorkspaceToolMetadata(tool: name, status: 'ok', path: path).toJson();
+          await _markToolsUsed(ctx, conversationId: ctx.conversationId, status: 'ok');
+          break;
+        default:
+          return _errorResult(tool: name, error: 'unsupported', message: 'unsupported remote file tool');
+      }
+      return ClientToolResult(content, metadata: meta);
+    } catch (e) {
+      return _errorResult(tool: name, error: 'remote_failed', message: '$e');
     }
   }
 

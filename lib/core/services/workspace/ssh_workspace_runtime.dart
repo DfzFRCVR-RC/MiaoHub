@@ -99,7 +99,7 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
       var command = request.command;
       final cwd = request.cwd.isNotEmpty ? request.cwd : config.defaultCwd;
       if (cwd.isNotEmpty && cwd != '/') {
-        command = 'cd ${_quote(cwd)} && $command';
+        command = 'cd ${q(cwd)} && $command';
       }
       session = await client.execute(command);
       session.stdin.close();
@@ -182,7 +182,32 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
     _current = null;
   }
 
-  String _quote(String s) {
+  /// 执行一条命令并返回 (exitCode, stdout, stderr)，供远端文件工具复用。
+  Future<({int code, String out, String err})> exec(String command) async {
+    final out = StringBuffer();
+    final err = StringBuffer();
+    int code = -1;
+    await for (final event in run(
+      CommandRequest(
+        runId: 'ssh-file-${DateTime.now().microsecondsSinceEpoch}',
+        command: command,
+        cwd: config.defaultCwd,
+      ),
+    )) {
+      if (event is CommandOutput) {
+        if (event.kind == OutputStreamKind.stdout) {
+          out.write(String.fromCharCodes(event.bytes));
+        } else {
+          err.write(String.fromCharCodes(event.bytes));
+        }
+      } else if (event is CommandExited) {
+        code = event.exitCode;
+      }
+    }
+    return (code: code, out: out.toString(), err: err.toString());
+  }
+
+  String q(String s) {
     if (RegExp(r'^[\w/.\-]+$').hasMatch(s)) return s;
     return "'${s.replaceAll("'", "'\\''")}'";
   }
