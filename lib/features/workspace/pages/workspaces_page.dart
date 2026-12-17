@@ -569,22 +569,6 @@ class _CreateWorkspaceFormState extends State<_CreateWorkspaceForm> {
         _nameController.text.trim().isNotEmpty &&
         (_mode != _CreateWorkspaceMode.ssh || _sshConfig != null);
     final children = <Widget>[
-      if (workspace.kind.isSsh) ...[
-        SectionCard(
-          children: [
-            IosNavRow(
-              icon: Lucide.Terminal,
-              label: 'SSH 连接配置',
-              subtitle: workspace.sshConfig == null
-                  ? '未配置'
-                  : '${workspace.sshConfig!.username}@${workspace.sshConfig!.host}:${workspace.sshConfig!.port}',
-              trailing: const Icon(Icons.chevron_right, size: 18),
-              onTap: () => unawaited(_editSsh(workspace)),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-      ],
       SectionCard(
         children: [
           IosFormTextField(
@@ -959,6 +943,22 @@ class _WorkspaceSettingsFormState extends State<_WorkspaceSettingsForm> {
         : cwdRaw;
     final canSave = controller.text.trim().isNotEmpty;
     final children = <Widget>[
+      if (workspace.kind.isSsh) ...[
+        SectionCard(
+          children: [
+            IosNavRow(
+              icon: Lucide.Terminal,
+              label: 'SSH 连接配置',
+              subtitle: workspace.sshConfig == null
+                  ? '未配置'
+                  : '${workspace.sshConfig!.username}@${workspace.sshConfig!.host}:${workspace.sshConfig!.port}',
+              trailing: const Icon(Icons.chevron_right, size: 18),
+              onTap: () => unawaited(_editSsh(workspace)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+      ],
       SectionCard(
         children: [
           IosFormTextField(

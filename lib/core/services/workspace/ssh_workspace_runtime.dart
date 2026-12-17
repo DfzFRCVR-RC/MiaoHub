@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dartssh2/dartssh2.dart';
@@ -44,7 +43,7 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
   }
 
   Future<SSHClient> _connect() async {
-    final socket = await Socket.connect(
+    final socket = await SSHSocket.connect(
       config.host.trim(),
       config.port,
       timeout: const Duration(seconds: 20),
