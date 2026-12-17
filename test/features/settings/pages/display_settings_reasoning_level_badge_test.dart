@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+
+import 'package:MiaoHub/core/providers/settings_provider.dart';
+import 'package:MiaoHub/features/settings/pages/display_settings_page.dart';
+import 'package:MiaoHub/l10n/app_localizations.dart';
+
+import '../../../support/business_test_harness.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('chat item display page toggles reasoning level badge', (
+    tester,
+  ) async {
+    final settings = SettingsProvider(createBusinessTestPreferences());
+    addTearDown(settings.dispose);
+    await settings.loaded;
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider<SettingsProvider>.value(
+        value: settings,
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ChatItemDisplaySettingsPage(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final reasoningBadge = find.text('Show reasoning level on the button');
+    await tester.scrollUntilVisible(
+      reasoningBadge,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(reasoningBadge, findsOneWidget);
+    expect(settings.showReasoningLevelBadge, isFalse);
+
+    await tester.tap(reasoningBadge);
+    await tester.pumpAndSettle();
+    expect(settings.showReasoningLevelBadge, isTrue);
+  });
+}

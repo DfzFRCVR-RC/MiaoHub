@@ -1,0 +1,191 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:dartssh2/dartssh2.dart';
+
+import '../../models/workspace.dart';
+import 'workspace_runtime.dart';
+
+/// 基于 dartssh2 的 SSH 工作区运行时：每条命令建立一次 SSH 连接并执行，
+/// 无需在设备内安装任何 ssh 命令行工具。
+///
+/// 按 [SshWorkspaceConfig] 的权限位与地址白名单做细化控制。
+class SshWorkspaceRuntime extends WorkspaceRuntime {
+  SshWorkspaceRuntime(this.config);
+
+  final SshWorkspaceConfig config;
+  SSHClient? _current;
+
+  @override
+  Future<RuntimeStatus> status() async {
+    final err = _validate();
+    return RuntimeStatus(
+      ready: err == null,
+      reason: err,
+      engine: 'ssh',
+      sandboxed: false,
+    );
+  }
+
+  String? _validate() {
+    if (config.host.trim().isEmpty) return 'SSH 主机地址未配置';
+    if (config.username.trim().isEmpty) return 'SSH 用户名未配置';
+    final port = config.port;
+    if (port <= 0 || port > 65535) return 'SSH 端口无效';
+    if (config.allowHosts.isNotEmpty && !config.allowsHost(config.host)) {
+      return 'SSH 主机 ${config.host} 不在允许地址列表内';
+    }
+    if (!config.allowShell) return '该 SSH 工作区已关闭命令执行权限';
+    if (!config.hasPassword && !config.hasPrivateKey) {
+      return 'SSH 未配置密码或私钥';
+    }
+    return null;
+  }
+
+  Future<SSHClient> _connect() async {
+    final socket = await Socket.connect(
+      config.host.trim(),
+      config.port,
+      timeout: const Duration(seconds: 20),
+    );
+    final identities = <SSHIdentity>[];
+    if (config.hasPrivateKey) {
+      try {
+        identities.addAll(
+          SSHKeyPair.fromPem(config.privateKey!.trim(), config.passphrase),
+        );
+      } catch (_) {
+        // 无效私钥时继续尝试其它认证方式
+      }
+    }
+    final client = SSHClient(
+      socket,
+      username: config.username.trim(),
+      identities: identities.isEmpty ? null : identities,
+      onPasswordRequest: config.hasPassword ? () => config.password! : null,
+      disableHostkeyVerification: true,
+    );
+    _current = client;
+    await client.authenticated;
+    return client;
+  }
+
+  @override
+  Stream<CommandEvent> run(CommandRequest request) async* {
+    final err = _validate();
+    if (err != null) {
+      yield CommandOutput(
+        OutputStreamKind.stderr,
+        Uint8List.fromList(err.codeUnits),
+      );
+      yield CommandExited(
+        exitCode: -1,
+        timedOut: false,
+        cancelled: false,
+        interrupted: false,
+        duration: Duration.zero,
+        terminationConfirmed: true,
+      );
+      return;
+    }
+    final started = DateTime.now();
+    yield CommandStarted();
+    SSHClient? client;
+    SSHSession? session;
+    StreamSubscription? outSub;
+    StreamSubscription? errSub;
+    try {
+      client = await _connect();
+      var command = request.command;
+      final cwd = request.cwd.isNotEmpty ? request.cwd : config.defaultCwd;
+      if (cwd.isNotEmpty && cwd != '/') {
+        command = 'cd ${_quote(cwd)} && $command';
+      }
+      session = await client.execute(command);
+      session.stdin.close();
+
+      // 收集远程输出后按块转发（SSH 命令多为短输出，简单可靠）。
+      final outCompleter = Completer<Uint8List>();
+      final errCompleter = Completer<Uint8List>();
+      final outBuf = BytesBuilder();
+      final errBuf = BytesBuilder();
+      outSub = session.stdout.listen(
+        outBuf.add,
+        onDone: () => outCompleter.complete(outBuf.takeBytes()),
+        onError: (e) => outCompleter.complete(outBuf.takeBytes()),
+      );
+      errSub = session.stderr.listen(
+        errBuf.add,
+        onDone: () => errCompleter.complete(errBuf.takeBytes()),
+        onError: (e) => errCompleter.complete(errBuf.takeBytes()),
+      );
+      final doneFuture = session.done;
+      final results = await Future.wait<List<int>>([
+        outCompleter.future,
+        errCompleter.future,
+        doneFuture.then((_) => <int>[]),
+      ]);
+      final outBytes = results[0];
+      final errBytes = results[1];
+      const chunk = 32768;
+      for (var i = 0; i < outBytes.length; i += chunk) {
+        yield CommandOutput(
+          OutputStreamKind.stdout,
+          Uint8List.fromList(
+            outBytes.sublist(i, (i + chunk < outBytes.length) ? i + chunk : outBytes.length),
+          ),
+        );
+      }
+      for (var i = 0; i < errBytes.length; i += chunk) {
+        yield CommandOutput(
+          OutputStreamKind.stderr,
+          Uint8List.fromList(
+            errBytes.sublist(i, (i + chunk < errBytes.length) ? i + chunk : errBytes.length),
+          ),
+        );
+      }
+      await session.done;
+      final code = session.exitCode ?? 0;
+      yield CommandExited(
+        exitCode: code,
+        timedOut: false,
+        cancelled: false,
+        interrupted: false,
+        duration: DateTime.now().difference(started),
+        terminationConfirmed: true,
+      );
+    } catch (e) {
+      yield CommandOutput(
+        OutputStreamKind.stderr,
+        Uint8List.fromList('SSH 执行失败: $e'.codeUnits),
+      );
+      yield CommandExited(
+        exitCode: -1,
+        timedOut: false,
+        cancelled: false,
+        interrupted: false,
+        duration: DateTime.now().difference(started),
+        terminationConfirmed: true,
+      );
+    } finally {
+      await outSub?.cancel();
+      await errSub?.cancel();
+      session?.close();
+      client?.close();
+      if (identical(_current, client)) _current = null;
+    }
+  }
+
+  @override
+  Future<void> cancel(String runId) async {
+    _current?.close();
+    _current = null;
+  }
+
+  String _quote(String s) {
+    if (RegExp(r'^[\w/.\-]+$').hasMatch(s)) return s;
+    return "'${s.replaceAll("'", "'\\''")}'";
+  }
+}
+
