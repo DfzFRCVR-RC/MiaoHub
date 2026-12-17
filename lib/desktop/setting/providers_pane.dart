@@ -363,33 +363,8 @@ class _DesktopProvidersBodyState extends State<_DesktopProvidersBody> {
     final l10n = AppLocalizations.of(context)!;
     final settings = context.watch<SettingsProvider>();
 
-    // Base providers (same as mobile list)
-    List<({String name, String key})> base() => [
-      (name: 'OpenAI', key: 'OpenAI'),
-      (name: 'Gemini', key: 'Gemini'),
-      (name: 'STA1N API', key: 'STA1N API'),
-      (name: 'OpenRouter', key: 'OpenRouter'),
-      (name: 'MiaoHubIN', key: 'MiaoHubIN'),
-      (name: '10dian-API', key: '10dian-API'),
-      (name: 'Sean AI', key: 'Sean AI'),
-      (name: 'DeepSeek', key: 'DeepSeek'),
-      (name: l10n.providersPageSiliconFlowName, key: 'SiliconFlow'),
-      (name: 'AIhubmix', key: 'AIhubmix'),
-      (name: 'LAYSO AI', key: 'LAYSO AI'),
-      (name: 'x6.ai', key: 'x6.ai'),
-      (name: '随想AI中转站', key: '随想AI中转站'),
-      (name: 'Mumu API', key: 'Mumu API'),
-      (name: '芯云', key: '芯云'),
-      (name: 'MaruCode', key: 'MaruCode'),
-      (name: '砂糖酒馆', key: '砂糖酒馆'),
-      (name: 'Vercel AI Gateway', key: 'Vercel'),
-      (name: l10n.providersPageAliyunName, key: 'Aliyun'),
-      (name: l10n.providersPageZhipuName, key: 'Zhipu AI'),
-      (name: 'Claude', key: 'Claude'),
-      (name: 'Grok', key: 'Grok'),
-      (name: l10n.providersPageByteDanceName, key: 'ByteDance'),
-      (name: 'fal', key: 'fal'),
-    ];
+    // MiaoHub：不再硬编码任何预填提供商，全部从 settings.providerConfigs 读取（仅 MiaoAPI）。
+    List<({String name, String key})> base() => const <({String name, String key})>[];
 
     final cfgs = settings.providerConfigs;
     final baseKeys = {for (final p in base()) p.key};

@@ -121,32 +121,10 @@ class SettingsProvider extends ChangeNotifier {
   static const String _providerUngroupedPositionKey =
       'provider_ungrouped_position_v1'; // display index among groups
   static const String providerUngroupedGroupKey = '__ungrouped__';
-  static const List<String> _builtInProviderKeysInOrder = [
+  // MiaoHub 只内置一个可锁定提供商；上游的预填提供商一概不再列出。
+  // 四大 OAuth 登录模板（ChatGPT/Grok/Kimi/Claude）走 OAuthProvider，不在此列。
+  static const List<String> _builtInProviderKeysInOrder = <String>[
     'MiaoAPI',
-    'OpenAI',
-    'Gemini',
-    'STA1N API',
-    'OpenRouter',
-    'MiaoHubIN',
-    '10dian-API',
-    'Sean AI',
-    'DeepSeek',
-    'SiliconFlow',
-    'AIhubmix',
-    'LAYSO AI',
-    'x6.ai',
-    '随想AI中转站',
-    'Mumu API',
-    '芯云',
-    'MaruCode',
-    '砂糖酒馆',
-    'Vercel',
-    'Aliyun',
-    'Zhipu AI',
-    'Claude',
-    'Grok',
-    'ByteDance',
-    'fal',
   ];
   static const Set<String> _builtInProviderKeys = {
     ..._builtInProviderKeysInOrder,
@@ -1788,27 +1766,17 @@ class SettingsProvider extends ChangeNotifier {
     }
     _backupEncryptionEnabled =
         prefs.getBool(_backupEncryptionEnabledKey) ?? false;
-    // MiaoHub 只内置唯一提供商 MiaoAPI：锁定 baseUrl / 头像 / 不可改删。
-    // 清掉上游遗留的默认提供商（KelivoIN/SiliconFlow/AIhubmix/Sean AI 等）。
-    const legacyDefaults = <String>{
-      'MiaoHubIN', 'KelivoIN', 'SiliconFlow', 'AIhubmix', 'Sean AI',
-      'OpenAI', 'Gemini', 'OpenRouter', 'DeepSeek',
-    };
-    for (final key in legacyDefaults) {
-      _providerConfigs.remove(key);
-    }
+    // MiaoHub：彻底清空上游预置的所有提供商，只保留唯一内置 MiaoAPI。
+    // 四大 OAuth 登录模板由 OAuthProvider 管理，不受这里影响。
+    _providerConfigs.clear();
     final miaoCfg = ProviderConfig.defaultsFor('MiaoAPI', displayName: 'MiaoAPI');
     _providerConfigs['MiaoAPI'] = miaoCfg;
     await prefs.setString(
       _providerConfigsKey,
       jsonEncode(_providerConfigs.map((k, c) => MapEntry(k, c.toJson()))),
     );
-    final ordered = <String>{'MiaoAPI', ..._providerConfigs.keys}
-        .where((k) => _providerConfigs.containsKey(k))
-        .toList();
-    _providersOrder = ordered;
-    await prefs.setStringList(_providersOrderKey, ordered);
-
+    _providersOrder = <String>['MiaoAPI'];
+    await prefs.setStringList(_providersOrderKey, _providersOrder);
 
     // kick off a one-time connectivity test for services (exclude local Bing)
     if (_searchAutoTestOnLaunch) {
@@ -3874,6 +3842,20 @@ class SettingsProvider extends ChangeNotifier {
   }
 
   Future<void> setProviderConfig(String key, ProviderConfig config) async {
+    if (key == 'MiaoAPI') {
+      // 内置锁定：地址/名称/头像恒为默认值；仅 apiKey 与模型选择可由用户修改。
+      final base = ProviderConfig.defaultsFor('MiaoAPI', displayName: 'MiaoAPI');
+      config = base.copyWith(
+        enabled: config.enabled,
+        apiKey: config.apiKey,
+        apiKeys: config.apiKeys,
+        multiKeyEnabled: config.multiKeyEnabled,
+        keyManagement: config.keyManagement,
+        models: config.models,
+        disabledModels: config.disabledModels,
+        modelOverrides: config.modelOverrides,
+      );
+    }
     _pendingProviderSaves++;
     _providerConfigs[key] = config;
     notifyListeners();
@@ -4278,6 +4260,7 @@ class SettingsProvider extends ChangeNotifier {
   }
 
   Future<void> removeProviderConfig(String key) async {
+    if (key == 'MiaoAPI') return; // 内置锁定，不可删除
     final removed = _providerConfigs.remove(key);
     if (removed == null) return;
     final clearMetadata = ModelListMetadataCache.instance.clearProvider(

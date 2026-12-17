@@ -636,7 +636,8 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
         ? _l.providerGroupsOther
         : (settings.groupById(gid)?.name ?? _l.providerGroupsOther);
     final key = widget.keyName.toLowerCase();
-    final fixed = key == 'miaohubin';
+    // MiaoAPI 与上游 KelivoIN 一样锁定名称/地址，但 MiaoAPI 允许填密钥拉模型。
+    final fixed = key == 'miaohubin' || key == 'miaoapi';
     final vertex = _kind == ProviderKind.google && _vertexAI;
     final config = _cfg.copyWith(
       providerType: _kind,
@@ -685,7 +686,7 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
           _heading(context, _l.providerDetailConnection),
           _Card.resizing([
             if (!vertex) ...[
-              if (!fixed && !_multiKeyEnabled)
+              if (key != 'miaohubin' && !_multiKeyEnabled)
                 ProviderInputRow(
                   key: const ValueKey('provider-key'),
                   inCard: true,
@@ -1280,7 +1281,10 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
           ? widget.displayName
           : _nameCtrl.text.trim(),
       apiKey: _keyCtrl.text.trim(),
-      baseUrl: _baseEditor.valueForSave(_kind) ?? old.baseUrl,
+      // MiaoAPI 的地址锁死为内置默认值，任何保存路径都不允许改写。
+      baseUrl: widget.keyName == 'MiaoAPI'
+          ? ProviderConfig.defaultsFor('MiaoAPI').baseUrl
+          : (_baseEditor.valueForSave(_kind) ?? old.baseUrl),
       autoVersionDisabled: _baseEditor.autoVersionDisabled,
       providerType: _kind, // Save the selected provider type
       chatPath: _kind == ProviderKind.openai
