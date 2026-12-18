@@ -287,7 +287,9 @@ final class BusinessKeyRegistry {
     if (localOnlyKeys.contains(key) ||
         key.startsWith(appControlExplainedPrefix) ||
         key.startsWith('miaohub_update_') ||
-        key.startsWith('restore_')) {
+        key.startsWith('restore_') ||
+        // SSH 主机指纹：本机信任库，不随业务设置迁移到数据库，也不参与清理。
+        key.startsWith('ssh_known_host_')) {
       return BusinessKeyDisposition.localOnly;
     }
     if (discardedKeys.contains(key)) {

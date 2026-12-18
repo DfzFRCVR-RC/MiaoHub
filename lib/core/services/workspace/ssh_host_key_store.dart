@@ -1,14 +1,19 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// SSH 主机密钥指纹存储：host:port -> OpenSSH 风格指纹字符串。
+/// SSH 主机密钥指纹存储：host:port -> 已信任的指纹集合（多把主机密钥）。
 /// 首次连接弹出确认，确认后记住；后续连接指纹变化则拒绝（防中间人）。
+///
+/// 注意：键名前缀 `ssh_known_host_` 已在 BusinessKeyRegistry 里登记为 localOnly，
+/// 否则启动时的业务设置迁移/清理会把这些键删掉，导致重启后要重新信任。
 class SshHostKeyStore {
   SshHostKeyStore._();
   static final SshHostKeyStore instance = SshHostKeyStore._();
 
-  static const String _prefix = 'ssh_known_host_';
+  static const String prefix = 'ssh_known_host_';
 
   SharedPreferences? _prefs;
   Future<SharedPreferences> get _p async =>
@@ -18,13 +23,30 @@ class SshHostKeyStore {
   Future<bool> Function(String host, int port, String type, String fingerprint)?
       confirmer;
 
-  String _key(String host, int port) => '$_prefix$host:$port';
+  String _key(String host, int port) => '$prefix$host:$port';
 
-  Future<String?> known(String host, int port) async =>
-      (await _p).getString(_key(host, port));
+  Future<List<String>> knownList(String host, int port) async {
+    final raw = (await _p).getString(_key(host, port));
+    if (raw == null || raw.isEmpty) return const [];
+    try {
+      final list = jsonDecode(raw);
+      if (list is List) return list.map((e) => e.toString()).toList();
+    } catch (_) {}
+    // 兼容旧格式：单个指纹字符串
+    return [raw];
+  }
 
-  Future<void> trust(String host, int port, String fingerprint) async =>
-      (await _p).setString(_key(host, port), fingerprint);
+  Future<String?> known(String host, int port) async {
+    final list = await knownList(host, port);
+    return list.isEmpty ? null : list.first;
+  }
+
+  Future<void> trust(String host, int port, String fingerprint) async {
+    final list = await knownList(host, port);
+    if (list.contains(fingerprint)) return;
+    list.add(fingerprint);
+    await (await _p).setString(_key(host, port), jsonEncode(list));
+  }
 
   Future<void> forget(String host, int port) async =>
       (await _p).remove(_key(host, port));
@@ -36,12 +58,8 @@ class SshHostKeyStore {
     required String type,
     required String fingerprint,
   }) async {
-    final saved = await known(host, port);
-    if (saved == fingerprint) return true;
-    if (saved != null && saved.isNotEmpty) {
-      debugPrint('SSH host key CHANGED for $host:$port (expected $saved, got $fingerprint)');
-      return false; // 指纹变化，拒绝
-    }
+    final saved = await knownList(host, port);
+    if (saved.contains(fingerprint)) return true;
     final confirm = confirmer;
     if (confirm == null) return false; // 没有 UI 确认器，拒绝未知主机
     final ok = await confirm(host, port, type, fingerprint);
@@ -56,7 +74,7 @@ void registerSshHostKeyConfirmer(GlobalKey<NavigatorState> navigatorKey) {
     final context = navigatorKey.currentContext;
     if (context == null) return false;
     final ok = await showDialog<bool>(
-          context: context,
+      context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         title: const Text('确认 SSH 主机身份'),
@@ -64,7 +82,7 @@ void registerSshHostKeyConfirmer(GlobalKey<NavigatorState> navigatorKey) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('主机 $host:$port 首次连接，指纹如下：'),
+            Text('主机 $host:$port 首次连接（或使用了新的主机密钥），指纹如下：'),
             const SizedBox(height: 12),
             SelectableText(
               '$type\n$fingerprint',
@@ -85,7 +103,7 @@ void registerSshHostKeyConfirmer(GlobalKey<NavigatorState> navigatorKey) {
           ),
         ],
       ),
-        );
+    );
     return ok ?? false;
   };
 }

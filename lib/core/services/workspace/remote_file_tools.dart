@@ -67,15 +67,30 @@ class RemoteFileTools {
     return (bytes: bytes, denied: false);
   }
 
-  /// 列出目录。
-  Future<({List<({String name, String path, bool isDir, int size})> entries, bool denied})>
+  /// 列出目录。使用 POSIX sh + find，兼容 GNU / busybox / BSD（不依赖 GNU 的 `find -printf`）。
+  Future<({List<({String name, String path, bool isDir, int size})> entries, bool denied, String? error})>
       listDir(String path) async {
-    if (!config.allowFileRead) return (entries: <({String name, String path, bool isDir, int size})>[], denied: true);
+    if (!config.allowFileRead) {
+      return (entries: <({String name, String path, bool isDir, int size})>[], denied: true, error: null);
+    }
     final remote = _resolve(path);
-    final r = await runtime.exec(
-      "if [ -d ${_q(remote)} ]; then find ${_q(remote)} -maxdepth 1 -mindepth 1 -printf '%f\\t%y\\t%s\\n' 2>/dev/null | head -200; else echo __MISSING__; fi",
-    );
-    if (r.out.trim() == '__MISSING__') return (entries: <({String name, String path, bool isDir, int size})>[], denied: false);
+    final dirQ = _q(remote);
+    // 纯 POSIX：ls -1A 列名字，逐个用 test -d / wc -c 取类型和大小。
+    // 不依赖 GNU 专有的 find -printf / -maxdepth，GNU、busybox、BSD、macOS 都能用。
+    final script =
+        'cd $dirQ 2>/dev/null || { echo __MISSING__; exit 0; }\n'
+        'ls -1A 2>/dev/null | head -400 | while IFS= read -r n; do\n'
+        '  if [ -d "\$n" ]; then t=d; s=0; else t=f; s=\$(wc -c < "\$n" 2>/dev/null || echo 0); fi\n'
+        '  printf "%s\\t%s\\t%s\\n" "\$n" "\$t" "\$s"\n'
+        'done';
+    final r = await runtime.exec('sh -c ${_q(script)}');
+    if (r.out.trim() == '__MISSING__') {
+      return (
+        entries: <({String name, String path, bool isDir, int size})>[],
+        denied: false,
+        error: '目录不存在: $remote',
+      );
+    }
     final entries = <({String name, String path, bool isDir, int size})>[];
     for (final line in const LineSplitter().convert(r.out)) {
       final parts = line.split('\t');
@@ -84,10 +99,17 @@ class RemoteFileTools {
         name: parts[0],
         path: '$remote/${parts[0]}',
         isDir: parts[1] == 'd',
-        size: int.tryParse(parts[2]) ?? 0,
+        size: int.tryParse(parts[2].trim()) ?? 0,
       ));
     }
-    return (entries: entries, denied: false);
+    if (entries.isEmpty && r.code != 0) {
+      return (
+        entries: entries,
+        denied: false,
+        error: r.err.trim().isEmpty ? '远端列目录失败 (exit ${r.code})' : r.err.trim(),
+      );
+    }
+    return (entries: entries, denied: false, error: null);
   }
 
   /// 在远端查找匹配文件（glob 简化版：find -name）。
@@ -160,6 +182,7 @@ DirectoryListRunner sshDirectoryListRunner(SshWorkspaceRuntime runtime) {
   }) async {
     final r = await tools.listDir(dir.path);
     if (r.denied) throw StateError('远端读取权限已关闭');
+    if (r.error != null) throw StateError(r.error!);
     var entries = r.entries.map((e) => FileBrowserEntry(
       name: e.name,
       hostPath: e.path,

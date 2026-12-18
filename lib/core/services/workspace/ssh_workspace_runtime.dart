@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dartssh2/dartssh2.dart';
@@ -230,8 +231,8 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
 
   /// 执行一条命令并返回 (exitCode, stdout, stderr)，供远端文件工具复用。
   Future<({int code, String out, String err})> exec(String command) async {
-    final out = StringBuffer();
-    final err = StringBuffer();
+    final out = BytesBuilder();
+    final err = BytesBuilder();
     int code = -1;
     await for (final event in run(
       CommandRequest(
@@ -242,15 +243,20 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
     )) {
       if (event is CommandOutput) {
         if (event.kind == OutputStreamKind.stdout) {
-          out.write(String.fromCharCodes(event.bytes));
+          out.add(event.bytes);
         } else {
-          err.write(String.fromCharCodes(event.bytes));
+          err.add(event.bytes);
         }
       } else if (event is CommandExited) {
         code = event.exitCode;
       }
     }
-    return (code: code, out: out.toString(), err: err.toString());
+    // 按 UTF-8 解码（中文文件名 / 目录名正确），而不是逐字节 codeUnit。
+    return (
+      code: code,
+      out: utf8.decode(out.takeBytes(), allowMalformed: true),
+      err: utf8.decode(err.takeBytes(), allowMalformed: true),
+    );
   }
 
   String q(String s) {
