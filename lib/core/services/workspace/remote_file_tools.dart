@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../../models/workspace.dart';
-import '../../features/workspace/widgets/files/file_browser.dart';
-import '../../features/workspace/widgets/files/file_browser_ops.dart';
+import '../../../features/workspace/widgets/files/file_browser.dart';
+import '../../../features/workspace/widgets/files/file_browser_ops.dart';
 import 'ssh_workspace_runtime.dart';
 
 /// SSH 工作区的远端文件工具：所有文件操作都通过 SSH 命令在远端主机执行，
@@ -154,8 +154,8 @@ DirectoryListRunner sshDirectoryListRunner(SshWorkspaceRuntime runtime) {
     required bool showHidden,
     required FileBrowserSortField sort,
     required bool ascending,
-    bool foldersFirst = true,
-    bool directoriesOnly = false,
+    required bool foldersFirst,
+    required bool directoriesOnly,
     String? excludePath,
   }) async {
     final r = await tools.listDir(dir.path);

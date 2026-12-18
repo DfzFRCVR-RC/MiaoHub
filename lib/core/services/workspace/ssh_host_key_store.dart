@@ -55,7 +55,7 @@ void registerSshHostKeyConfirmer(GlobalKey<NavigatorState> navigatorKey) {
   SshHostKeyStore.instance.confirmer = (host, port, type, fingerprint) async {
     final context = navigatorKey.currentContext;
     if (context == null) return false;
-    return showDialog<bool>(
+    final ok = await showDialog<bool>(
           context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
@@ -85,7 +85,7 @@ void registerSshHostKeyConfirmer(GlobalKey<NavigatorState> navigatorKey) {
           ),
         ],
       ),
-        ) ??
-        false;
+        );
+    return ok ?? false;
   };
 }

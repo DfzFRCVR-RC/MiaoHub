@@ -53,7 +53,7 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
       );
       final workDir = cwd.isNotEmpty && cwd != '/' ? cwd : config.defaultCwd;
       if (workDir.isNotEmpty) {
-        session.stdin.add('cd ${q(workDir)}\n'.codeUnits);
+        session.stdin.add(Uint8List.fromList('cd ${q(workDir)}\n'.codeUnits));
       }
       return _SshPtySession(client, session);
     } catch (e) {

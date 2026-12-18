@@ -47,8 +47,8 @@ typedef DirectoryListRunner = Future<List<FileBrowserEntry>> Function(
   required bool showHidden,
   required FileBrowserSortField sort,
   required bool ascending,
-  bool foldersFirst,
-  bool directoriesOnly,
+  required bool foldersFirst,
+  required bool directoriesOnly,
   String? excludePath,
 });
 

@@ -67,10 +67,10 @@ Future<void> openTerminal(
           chatService: chatService,
         );
 
-  late final List<Mount> mounts;
-  late final String cwd;
-  late final String title;
-  late final String hostDir;
+  late List<Mount> mounts;
+  late String cwd;
+  late String title;
+  late String hostDir;
   late final String? boundWorkspaceId;
   late final String? boundConversationId;
 
