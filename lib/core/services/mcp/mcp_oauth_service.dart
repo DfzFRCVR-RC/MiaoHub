@@ -883,7 +883,7 @@ final class McpOAuthService {
     }
     final response = await _postJson(endpoint, {
       'client_name': clientName,
-      'client_uri': 'https://github.com/Chevey339/miaohub',
+      'client_uri': 'https://github.com/DfzFRCVR-RC/MiaoHub',
       'redirect_uris': [redirectUri.toString()],
       'grant_types': ['authorization_code', 'refresh_token'],
       'response_types': ['code'],

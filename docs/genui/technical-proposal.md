@@ -1,7 +1,7 @@
 # MiaoHub IntelligentUI 技术方案：原生组件、精简 DSL、一次完整交付
 
 > 修订日期：2026-10-23（America/Los_Angeles）\
-> 核验基线：`Chevey339/miaohub@e06ba9dec55958404ba37951cd63396559a9f7e8`；该提交时间为 2026-10-23 02:17 PDT。本轮核对了上一基线 `58d9badf` 至此的增量；旧版恢复验证仍固定使用 `58d9badf` 的 v3 源码。\
+> 核验基线：`DfzFRCVR-RC/MiaoHub@e06ba9dec55958404ba37951cd63396559a9f7e8`；该提交时间为 2026-10-23 02:17 PDT。本轮核对了上一基线 `58d9badf` 至此的增量；旧版恢复验证仍固定使用 `58d9badf` 的 v3 源码。\
 > 本文为第四版实施方案：保留 26 步与原生组件范围，精简 Windows 预览、统一 CSP/sandbox、明确 WebRTC 残余风险，并把旧版恢复与真实模型评测限定为手动开发验收。当前仅完成源码核验和设计评审，未实施功能、运行 Flutter/Windows 构建、执行真实旧客户端恢复或进行真实模型评测。\
 > 交付约束：一个独立 git worktree、一条分支、一次完整交付；不拆 PR，不加运行时功能开关；每步一个 commit，每个 commit 独立编译，提交前 review。
 
@@ -965,31 +965,31 @@ flutter test
 
 ### MiaoHub
 
-- [K1] [pubspec.yaml：markstream、Flutter 与依赖](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/pubspec.yaml)
-- [K2] [Markdown 扩展注册](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/shared/markdown/miaohub_markdown_extensions.dart)、[视觉表面 scope](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/shared/markdown/markdown_surface_scope.dart)
-- [K3] [加密备份提交 58d9badf](https://github.com/Chevey339/miaohub/commit/58d9badfb0912bb01739a71d2dc26ed7deded90b)
-- [K4] [AGENTS.md](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/AGENTS.md)
-- [K5] [CodeBlockNode](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/core/ast/nodes.dart)、[extension registry](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/flutter/extensions/registry.dart)
-- [K6] [IncrementalDocument](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/core/parser/incremental_document.dart)、[BlockList](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/flutter/render/block_list.dart)
-- [K7] [ChatInputData](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/models/chat_input_data.dart)、[ComposerDraft](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/models/composer_draft.dart)、[draft store](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/composer_draft_store.dart)
-- [K8] [Drift 表及 schema](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/app_database.dart)
-- [K9] [消息仓库、搜索、复制、fork、merge](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/chat_database_repository.dart)
-- [K10] [GlobalSessionSearchService](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/search/services/global_session_search_service.dart)
-- [K11] [ChatService：默认 fork 和临时会话](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/chat/chat_service.dart)
-- [K12] [schema_migrations.dart](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/schema_migrations.dart)
-- [K13] [data_sync.dart](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/backup/data_sync.dart)、[backup_encryption.dart](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/backup/backup_encryption.dart)
-- [K14] [选择复制](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/widgets/select_copy_sheet.dart)、[消息导出](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/widgets/message_export_sheet.dart)
-- [K15] [TTS text selection](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/tts/tts_text_selection.dart)、[TtsProvider](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/providers/tts_provider.dart)
-- [K16] [MessageListView](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/home/widgets/message_list_view.dart)
-- [K17] [l10n.yaml](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/l10n.yaml)、[golden backdrop host](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/test/support/markdown_backdrop_host.dart)
-- [K18] [HTML 页面](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/pages/html_preview_page.dart)、[桌面 HTML 对话框](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/desktop/html_preview_dialog.dart)
-- [K19] [Skills prompt 排序与 cap](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/skills/skills_prompt.dart)
-- [K20] [PR 检查](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/.github/workflows/pr-check.yml)、[3.47 五平台构建](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/.github/workflows/build-stable-47.yml)、[Linux ARM64 workflow](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/.github/workflows/build-linux-arm64.yml)
-- [K21] [BlockList：全部 mounted 与绘制 culling](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/flutter/render/block_list.dart)
+- [K1] [pubspec.yaml：markstream、Flutter 与依赖](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/pubspec.yaml)
+- [K2] [Markdown 扩展注册](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/shared/markdown/miaohub_markdown_extensions.dart)、[视觉表面 scope](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/shared/markdown/markdown_surface_scope.dart)
+- [K3] [加密备份提交 58d9badf](https://github.com/DfzFRCVR-RC/MiaoHub/commit/58d9badfb0912bb01739a71d2dc26ed7deded90b)
+- [K4] [AGENTS.md](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/AGENTS.md)
+- [K5] [CodeBlockNode](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/core/ast/nodes.dart)、[extension registry](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/flutter/extensions/registry.dart)
+- [K6] [IncrementalDocument](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/core/parser/incremental_document.dart)、[BlockList](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/flutter/render/block_list.dart)
+- [K7] [ChatInputData](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/models/chat_input_data.dart)、[ComposerDraft](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/models/composer_draft.dart)、[draft store](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/composer_draft_store.dart)
+- [K8] [Drift 表及 schema](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/app_database.dart)
+- [K9] [消息仓库、搜索、复制、fork、merge](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/chat_database_repository.dart)
+- [K10] [GlobalSessionSearchService](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/search/services/global_session_search_service.dart)
+- [K11] [ChatService：默认 fork 和临时会话](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/chat/chat_service.dart)
+- [K12] [schema_migrations.dart](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/schema_migrations.dart)
+- [K13] [data_sync.dart](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/backup/data_sync.dart)、[backup_encryption.dart](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/backup/backup_encryption.dart)
+- [K14] [选择复制](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/widgets/select_copy_sheet.dart)、[消息导出](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/widgets/message_export_sheet.dart)
+- [K15] [TTS text selection](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/tts/tts_text_selection.dart)、[TtsProvider](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/providers/tts_provider.dart)
+- [K16] [MessageListView](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/home/widgets/message_list_view.dart)
+- [K17] [l10n.yaml](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/l10n.yaml)、[golden backdrop host](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/test/support/markdown_backdrop_host.dart)
+- [K18] [HTML 页面](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/pages/html_preview_page.dart)、[桌面 HTML 对话框](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/desktop/html_preview_dialog.dart)
+- [K19] [Skills prompt 排序与 cap](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/skills/skills_prompt.dart)
+- [K20] [PR 检查](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/.github/workflows/pr-check.yml)、[3.47 五平台构建](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/.github/workflows/build-stable-47.yml)、[Linux ARM64 workflow](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/.github/workflows/build-linux-arm64.yml)
+- [K21] [BlockList：全部 mounted 与绘制 culling](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/flutter/render/block_list.dart)
 
-- [K22] [58d9badf 至 e06ba9de 的增量](https://github.com/Chevey339/miaohub/compare/58d9badfb0912bb01739a71d2dc26ed7deded90b...e06ba9dec55958404ba37951cd63396559a9f7e8)、[Windows 恢复重试修正](https://github.com/Chevey339/miaohub/commit/65de1f375ae952c9d7ce45eb6eef2e6686a83239)
-- [K23] [旧 DataSync 测试：准备恢复后执行启动恢复与重开](https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/test/core/services/backup/data_sync_backup_file_test.dart#L2836-L2864)
-- [K24] [旧提交仓库根目录：未提交 pubspec.lock](https://github.com/Chevey339/miaohub/tree/58d9badfb0912bb01739a71d2dc26ed7deded90b)
+- [K22] [58d9badf 至 e06ba9de 的增量](https://github.com/DfzFRCVR-RC/MiaoHub/compare/58d9badfb0912bb01739a71d2dc26ed7deded90b...e06ba9dec55958404ba37951cd63396559a9f7e8)、[Windows 恢复重试修正](https://github.com/DfzFRCVR-RC/MiaoHub/commit/65de1f375ae952c9d7ce45eb6eef2e6686a83239)
+- [K23] [旧 DataSync 测试：准备恢复后执行启动恢复与重开](https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/test/core/services/backup/data_sync_backup_file_test.dart#L2836-L2864)
+- [K24] [旧提交仓库根目录：未提交 pubspec.lock](https://github.com/DfzFRCVR-RC/MiaoHub/tree/58d9badfb0912bb01739a71d2dc26ed7deded90b)
 
 ### OpenAI、协议与参考项目
 
@@ -1029,30 +1029,30 @@ flutter test
 - [W12] [HTML srcdoc navigation params](https://html.spec.whatwg.org/multipage/browsing-the-web.html#create-navigation-params-from-a-srcdoc-resource)、[policy container 继承](https://html.spec.whatwg.org/multipage/browsers.html#determining-the-policy-container)、[WebKit frame 检查](https://github.com/WebKit/WebKit/blob/8ee560d748ea9e6ad10d62dbfd750eecffb84cac/Source/WebCore/page/csp/ContentSecurityPolicyDirectiveList.cpp)、[WPT 父 script-src 不可绕过](https://github.com/web-platform-tests/wpt/blob/ab209eeecc95915675cde8d26ede4b2d803b4055/content-security-policy/script-src/srcdoc-doesnt-bypass-script-src.sub.html)
 - [W13] [WebView2 request source kinds 枚举](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2webresourcerequestsourcekinds?view=webview2-winrt-1.0.4191.47)、[frame 资源控制](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/frames)
 
-[K1]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/pubspec.yaml
-[K2]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/shared/markdown/markdown_surface_scope.dart
-[K3]: https://github.com/Chevey339/miaohub/commit/58d9badfb0912bb01739a71d2dc26ed7deded90b
-[K4]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/AGENTS.md
-[K5]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/core/ast/nodes.dart
-[K6]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/core/parser/incremental_document.dart
-[K7]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/models/composer_draft.dart
-[K8]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/app_database.dart
-[K9]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/chat_database_repository.dart
-[K10]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/search/services/global_session_search_service.dart
-[K11]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/chat/chat_service.dart
-[K12]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/schema_migrations.dart
-[K13]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/backup/data_sync.dart
-[K14]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/widgets/select_copy_sheet.dart
-[K15]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/tts/tts_text_selection.dart
-[K16]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/home/widgets/message_list_view.dart
-[K17]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/l10n.yaml
-[K18]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/pages/html_preview_page.dart
-[K19]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/skills/skills_prompt.dart
-[K20]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/.github/workflows/pr-check.yml
-[K21]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/flutter/render/block_list.dart
-[K22]: https://github.com/Chevey339/miaohub/compare/58d9badfb0912bb01739a71d2dc26ed7deded90b...e06ba9dec55958404ba37951cd63396559a9f7e8
-[K23]: https://github.com/Chevey339/miaohub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/test/core/services/backup/data_sync_backup_file_test.dart#L2836-L2864
-[K24]: https://github.com/Chevey339/miaohub/tree/58d9badfb0912bb01739a71d2dc26ed7deded90b
+[K1]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/pubspec.yaml
+[K2]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/shared/markdown/markdown_surface_scope.dart
+[K3]: https://github.com/DfzFRCVR-RC/MiaoHub/commit/58d9badfb0912bb01739a71d2dc26ed7deded90b
+[K4]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/AGENTS.md
+[K5]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/core/ast/nodes.dart
+[K6]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/core/parser/incremental_document.dart
+[K7]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/models/composer_draft.dart
+[K8]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/app_database.dart
+[K9]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/chat_database_repository.dart
+[K10]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/search/services/global_session_search_service.dart
+[K11]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/chat/chat_service.dart
+[K12]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/database/schema_migrations.dart
+[K13]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/backup/data_sync.dart
+[K14]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/widgets/select_copy_sheet.dart
+[K15]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/tts/tts_text_selection.dart
+[K16]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/home/widgets/message_list_view.dart
+[K17]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/l10n.yaml
+[K18]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/features/chat/pages/html_preview_page.dart
+[K19]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/lib/core/services/skills/skills_prompt.dart
+[K20]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/.github/workflows/pr-check.yml
+[K21]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/dependencies/markstream/lib/src/flutter/render/block_list.dart
+[K22]: https://github.com/DfzFRCVR-RC/MiaoHub/compare/58d9badfb0912bb01739a71d2dc26ed7deded90b...e06ba9dec55958404ba37951cd63396559a9f7e8
+[K23]: https://github.com/DfzFRCVR-RC/MiaoHub/blob/58d9badfb0912bb01739a71d2dc26ed7deded90b/test/core/services/backup/data_sync_backup_file_test.dart#L2836-L2864
+[K24]: https://github.com/DfzFRCVR-RC/MiaoHub/tree/58d9badfb0912bb01739a71d2dc26ed7deded90b
 [O1]: https://learn.chatgpt.com/docs/visualizations
 [O2]: https://developers.openai.com/api/docs/guides/chatkit-widgets
 [O3]: https://github.com/openai/apps-sdk-ui/blob/0f00143c7a639906f1621fe58e1b6be7b5bea46d/src/styles/variables-semantic.css

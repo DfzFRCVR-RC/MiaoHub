@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import '../../models/workspace.dart';
+import '../../features/workspace/widgets/files/file_browser.dart';
+import '../../features/workspace/widgets/files/file_browser_ops.dart';
 import 'ssh_workspace_runtime.dart';
 
 /// SSH 工作区的远端文件工具：所有文件操作都通过 SSH 命令在远端主机执行，
@@ -139,4 +142,49 @@ class RemoteFileTools {
     final r = await runtime.exec('rm -f ${_q(remote)} && echo ok');
     return r.out.trim() == 'ok';
   }
+}
+
+/// 为 SSH 工作区构造文件浏览列表 runner。
+/// 远端路径用 POSIX 语义；hostPath 直接是远端绝对路径。
+DirectoryListRunner sshDirectoryListRunner(SshWorkspaceRuntime runtime) {
+  final tools = RemoteFileTools(runtime.config, runtime);
+  return (
+    Directory dir, {
+    required String rootPath,
+    required bool showHidden,
+    required FileBrowserSortField sort,
+    required bool ascending,
+    bool foldersFirst = true,
+    bool directoriesOnly = false,
+    String? excludePath,
+  }) async {
+    final r = await tools.listDir(dir.path);
+    if (r.denied) throw StateError('远端读取权限已关闭');
+    var entries = r.entries.map((e) => FileBrowserEntry(
+      name: e.name,
+      hostPath: e.path,
+      isDirectory: e.isDir,
+      size: e.size,
+      modified: DateTime.fromMillisecondsSinceEpoch(0),
+    )).where((e) => showHidden || !e.name.startsWith('.'));
+    if (directoriesOnly) entries = entries.where((e) => e.isDirectory);
+    if (excludePath != null) entries = entries.where((e) => e.hostPath != excludePath);
+    final list = entries.toList();
+    list.sort((a, b) {
+      if (foldersFirst && a.isDirectory != b.isDirectory) {
+        return a.isDirectory ? -1 : 1;
+      }
+      int c;
+      switch (sort) {
+        case FileBrowserSortField.name:
+          c = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        case FileBrowserSortField.modified:
+          c = a.modified.compareTo(b.modified);
+        case FileBrowserSortField.size:
+          c = a.size.compareTo(b.size);
+      }
+      return ascending ? c : -c;
+    });
+    return list;
+  };
 }

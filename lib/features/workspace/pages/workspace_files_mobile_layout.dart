@@ -5,6 +5,8 @@ import 'package:MiaoHub/core/models/workspace_file_owner.dart';
 import 'package:MiaoHub/core/models/workspace.dart';
 import 'package:MiaoHub/core/providers/workspace_provider.dart';
 import 'package:MiaoHub/features/workspace/pages/workspace_files_page.dart';
+import 'package:MiaoHub/core/services/workspace/ssh_workspace_runtime.dart';
+import 'package:MiaoHub/core/services/workspace/remote_file_tools.dart';
 import 'package:MiaoHub/features/workspace/widgets/workspace_tools_pane.dart';
 import 'package:MiaoHub/features/workspace/terminal/open_terminal.dart';
 import 'package:MiaoHub/features/workspace/widgets/files/file_browser.dart';
@@ -151,6 +153,7 @@ class WorkspaceFilesBody extends StatefulWidget {
 class WorkspaceFilesBodyState extends State<WorkspaceFilesBody> {
   Directory? _root;
   Object? _error;
+  DirectoryListRunner? _listRunner;
 
   @override
   void initState() {
@@ -175,6 +178,9 @@ class WorkspaceFilesBodyState extends State<WorkspaceFilesBody> {
       setState(() {
         _root = Directory(path);
         _error = null;
+        _listRunner = widget.workspace.kind.isSsh && widget.workspace.sshConfig != null
+            ? sshDirectoryListRunner(SshWorkspaceRuntime(widget.workspace.sshConfig!))
+            : null;
       });
       WidgetsBinding.instance.addPostFrameCallback((_) {
         widget.onBrowserReady?.call();
@@ -206,6 +212,7 @@ class WorkspaceFilesBodyState extends State<WorkspaceFilesBody> {
       root: root,
       rootLabel: widget.workspace.name,
       owner: (kind: WorkspaceFileOwnerKind.workspace, id: widget.workspace.id),
+      listRunner: _listRunner,
       initialRelativePath: widget.initialRelativePath,
       showToolbar: widget.showToolbar,
       modelPathOf: (host) => WorkspaceModelPaths.workspaceFile(host, root.path),

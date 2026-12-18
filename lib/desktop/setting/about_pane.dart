@@ -15,7 +15,6 @@ import '../../core/providers/settings_provider.dart';
 import '../../core/services/haptics.dart';
 import '../../features/settings/pages/debug_page.dart';
 import '../../features/dev/pages/markdown_playground_page.dart';
-import '../../shared/widgets/qq_group_join_sheet.dart';
 import '../../shared/widgets/snackbar.dart';
 import '../../theme/app_font_weights.dart';
 import 'package:MiaoHub/theme/app_semantic_colors.dart';
@@ -203,37 +202,19 @@ class _DesktopAboutPaneState extends State<DesktopAboutPane> {
                     ),
                     const _DeskRowDivider(),
                   ],
-                  _DeskNavRow(
-                    icon: lucide.Lucide.Earth,
-                    label: l10n.aboutPageWebsite,
-                    onTap: () => _openUrl('https://miaohub.psycheas.top/'),
-                  ),
-                  const _DeskRowDivider(),
                   _DeskNavRowSvg(
                     svgAsset: 'assets/icons/github.svg',
                     label: l10n.aboutPageGithub,
                     onTap: () =>
-                        _openUrl('https://github.com/Chevey339/miaohub'),
+                        _openUrl('https://github.com/DfzFRCVR-RC/MiaoHub'),
                   ),
                   const _DeskRowDivider(),
                   _DeskNavRow(
                     icon: lucide.Lucide.FileText,
                     label: l10n.aboutPageLicense,
                     onTap: () => _openUrl(
-                      'https://github.com/Chevey339/miaohub/blob/master/LICENSE',
+                      'https://github.com/DfzFRCVR-RC/MiaoHub/blob/master/LICENSE',
                     ),
-                  ),
-                  const _DeskRowDivider(),
-                  _DeskNavRowSvg(
-                    svgAsset: 'assets/icons/tencent-qq.svg',
-                    label: l10n.aboutPageJoinQQGroup,
-                    onTap: () => showQQGroupJoinSheet(context: context),
-                  ),
-                  const _DeskRowDivider(),
-                  _DeskNavRowSvg(
-                    svgAsset: 'assets/icons/discord.svg',
-                    label: l10n.aboutPageJoinDiscord,
-                    onTap: () => _openUrl('https://discord.gg/Tb8DyvvV5T'),
                   ),
                   const _DeskRowDivider(),
                   // Donation item (desktop): mirrors mobile "Sponsor"

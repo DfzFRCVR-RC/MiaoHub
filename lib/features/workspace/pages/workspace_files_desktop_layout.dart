@@ -8,6 +8,8 @@ import 'package:provider/provider.dart';
 import 'package:MiaoHub/core/models/workspace.dart';
 import 'package:MiaoHub/core/providers/workspace_provider.dart';
 import 'package:MiaoHub/core/services/workspace/workspace_runtime.dart';
+import 'package:MiaoHub/core/services/workspace/ssh_workspace_runtime.dart';
+import 'package:MiaoHub/core/services/workspace/remote_file_tools.dart';
 import 'package:MiaoHub/features/workspace/pages/workspace_files_page.dart';
 import 'package:MiaoHub/features/workspace/pages/workspaces_page.dart';
 import 'package:MiaoHub/features/workspace/terminal/open_terminal.dart';
@@ -248,6 +250,12 @@ class _DesktopWorkspaceFilesState extends State<DesktopWorkspaceFiles> {
                         kind: WorkspaceFileOwnerKind.workspace,
                         id: workspace.id,
                       ),
+                      listRunner: workspace.kind.isSsh &&
+                              workspace.sshConfig != null
+                          ? sshDirectoryListRunner(
+                              SshWorkspaceRuntime(workspace.sshConfig!),
+                            )
+                          : null,
                       initialRelativePath: widget.initialRelativePath,
                       modelPathOf: (host) =>
                           WorkspaceModelPaths.workspaceFile(host, root),

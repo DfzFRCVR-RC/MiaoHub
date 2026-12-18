@@ -7,7 +7,7 @@ import 'dart:typed_data';
 import 'package:archive/archive_io.dart';
 import 'package:path/path.dart' as p;
 
-const importToolboxUrl = 'https://miaohub.psycheas.top/tools/import';
+const importToolboxUrl = 'https://github.com/DfzFRCVR-RC/MiaoHub/releases';
 const importToolboxSources = {
   'chatgpt',
   'claude',

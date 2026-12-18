@@ -228,18 +228,17 @@ class UpdateManifest {
   }
 
   static Uri releasePage(String version) =>
-      Uri.https('github.com', '/Chevey339/miaohub/releases/tag/v$version');
-  static final downloadPage = Uri.https('miaohub.psycheas.top', '/downloads');
+      Uri.https('github.com', '/DfzFRCVR-RC/MiaoHub/releases/tag/v$version');
+  static final downloadPage = Uri.https('github.com', '/DfzFRCVR-RC/MiaoHub/releases');
   static final appStore = Uri.https('apps.apple.com', '/app/id6752122930');
   List<Uri> packageUrls(UpdatePlatform platform) {
     final name = filename(platform);
     if (name == null) return const [];
     return [
-      Uri.https('miaohub.psycheas.top', '/dl/v$version/$name'),
       if (!platform.target.isLinuxManualPackage)
         Uri.https(
           'github.com',
-          '/Chevey339/miaohub/releases/download/v$version/$name',
+          '/DfzFRCVR-RC/MiaoHub/releases/download/v$version/$name',
         ),
     ];
   }

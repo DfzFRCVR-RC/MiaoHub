@@ -9607,7 +9607,7 @@
     "description": "Settings menu item and search destination label opening the statistics screen."
   },
   "@settingsPageDocs": {
-    "description": "Settings menu item that opens the documentation website (miaohub.psycheas.top) in a browser."
+    "description": "Settings menu item for documentation."
   },
   "@settingsPageLogs": {
     "description": "Settings menu item and search destination label opening the log viewer."

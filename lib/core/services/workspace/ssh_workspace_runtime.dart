@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dartssh2/dartssh2.dart';
 
 import '../../models/workspace.dart';
+import 'ssh_host_key_store.dart';
 import 'workspace_runtime.dart';
 
 /// 基于 dartssh2 的 SSH 工作区运行时：每条命令建立一次 SSH 连接并执行，
@@ -25,6 +26,41 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
       engine: 'ssh',
       sandboxed: false,
     );
+  }
+
+  @override
+  bool get supportsPty => true;
+
+  @override
+  Future<PtySession> openPty({
+    required List<Mount> mounts,
+    required String cwd,
+    required Map<String, String> env,
+    required int cols,
+    required int rows,
+  }) async {
+    final err = _validate();
+    if (err != null) throw StateError(err);
+    final client = await _connect();
+    SSHSession? session;
+    try {
+      session = await client.shell(
+        pty: SSHPtyConfig(
+          type: env['TERM'] ?? 'xterm-256color',
+          width: cols,
+          height: rows,
+        ),
+      );
+      final workDir = cwd.isNotEmpty && cwd != '/' ? cwd : config.defaultCwd;
+      if (workDir.isNotEmpty) {
+        session.stdin.add('cd ${q(workDir)}\n'.codeUnits);
+      }
+      return _SshPtySession(client, session);
+    } catch (e) {
+      session?.close();
+      client.close();
+      rethrow;
+    }
   }
 
   String? _validate() {
@@ -58,12 +94,22 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
         // 无效私钥时继续尝试其它认证方式
       }
     }
+    final host = config.host.trim();
+    final port = config.port;
+    final store = SshHostKeyStore.instance;
     final client = SSHClient(
       socket,
       username: config.username.trim(),
       identities: identities.isEmpty ? null : identities,
       onPasswordRequest: config.hasPassword ? () => config.password! : null,
-      disableHostkeyVerification: true,
+      onVerifyHostKeyBlob: (type, fingerprint, hostKey) async {
+        return store.verify(
+          host: host,
+          port: port,
+          type: type,
+          fingerprint: String.fromCharCodes(fingerprint),
+        );
+      },
     );
     _current = client;
     await client.authenticated;
@@ -213,3 +259,37 @@ class SshWorkspaceRuntime extends WorkspaceRuntime {
   }
 }
 
+
+/// PtySession 适配：把 dartssh2 的 SSHSession 桥接成终端视图可用的会话。
+class _SshPtySession implements PtySession {
+  _SshPtySession(this._client, this._session);
+
+  final SSHClient _client;
+  final SSHSession _session;
+
+  @override
+  Stream<Uint8List> get output => _session.stdout;
+
+  @override
+  Future<void> write(Uint8List data) async {
+    _session.stdin.add(data);
+    await _session.stdin.flush();
+  }
+
+  @override
+  Future<void> resize(int cols, int rows) async {
+    _session.resizeTerminal(cols, rows);
+  }
+
+  @override
+  Future<int> get exitCode async {
+    await _session.done;
+    return _session.exitCode ?? 0;
+  }
+
+  @override
+  Future<void> close() async {
+    _session.close();
+    _client.close();
+  }
+}

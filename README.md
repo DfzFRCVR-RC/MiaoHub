@@ -1,6 +1,6 @@
 # MiaoHub
 
-> 基于 [Chevey339/kelivo](https://github.com/Chevey339/kelivo) 的 Android LLM Agent 改版。
+> MiaoHub —— 一个聚焦于效率与可扩展性的 Android LLM Agent。
 >
 > **本改版要点：**
 > - 品牌：MiaoHub，包名 `miaowu.miaohub.app`，应用图标与站点/提供商图标均取自 `miaoapi` 站点当前使用的猫耳少女图。
@@ -21,21 +21,17 @@
 Use every major model in one app, give it a workspace to get real work done, and keep your data on your own device.
 
 <p>
-  <a href="https://github.com/Chevey339/miaohub/releases/latest"><img src="https://img.shields.io/github/v/release/Chevey339/miaohub?style=flat-square&amp;label=release" alt="Latest release" /></a>
-  <a href="https://github.com/Chevey339/miaohub/releases"><img src="https://img.shields.io/github/downloads/Chevey339/miaohub/total?style=flat-square" alt="Downloads" /></a>
-  <a href="https://github.com/Chevey339/miaohub/stargazers"><img src="https://img.shields.io/github/stars/Chevey339/miaohub?style=flat-square" alt="Stars" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Chevey339/miaohub?style=flat-square" alt="License" /></a>
+  <a href="https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest"><img src="https://img.shields.io/github/v/release/DfzFRCVR-RC/MiaoHub?style=flat-square&amp;label=release" alt="Latest release" /></a>
+  <a href="https://github.com/DfzFRCVR-RC/MiaoHub/releases"><img src="https://img.shields.io/github/downloads/DfzFRCVR-RC/MiaoHub/total?style=flat-square" alt="Downloads" /></a>
+  <a href="https://github.com/DfzFRCVR-RC/MiaoHub/stargazers"><img src="https://img.shields.io/github/stars/DfzFRCVR-RC/MiaoHub?style=flat-square" alt="Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/DfzFRCVR-RC/MiaoHub?style=flat-square" alt="License" /></a>
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/built%20with-Flutter-02569B?style=flat-square&amp;logo=flutter&amp;logoColor=white" alt="Built with Flutter" /></a>
 </p>
 
 <p>
-  <a href="https://discord.gg/Tb8DyvvV5T"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Discord" /></a>
-  <a href="https://qm.qq.com/q/OQaXetKssC"><img src="https://img.shields.io/badge/QQ%20Group-0366CC?style=for-the-badge&amp;logo=qq&amp;logoColor=white" alt="QQ Group" /></a>
 </p>
 
-<a href="https://trendshift.io/repositories/15452?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/15452" alt="Chevey339%2Fmiaohub | Trendshift" width="250" height="55"/></a>
 
-[Website](https://miaohub.psycheas.top) · [User Guide](https://miaohub.psycheas.top/guide) · [Download](#-download) · [Report an Issue](https://github.com/Chevey339/miaohub/issues)
 
 **English** · [简体中文](README_ZH_CN.md)
 
@@ -129,16 +125,15 @@ If MiaoHub is useful to you, you can also [support the project on WeChat](docx/s
 
 | Platform | Get MiaoHub | Package | Requirements |
 | --- | --- | --- | --- |
-| iOS / iPadOS | [App Store](https://apps.apple.com/us/app/miaohub/id6752122930) · [TestFlight](https://testflight.apple.com/join/erbGGykR) (beta) | App Store, or unsigned IPA in [Releases](https://github.com/Chevey339/miaohub/releases/latest) | iOS 15.0 or later |
-| Android | [GitHub Releases](https://github.com/Chevey339/miaohub/releases/latest) | APK (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Android 7.0 or later |
-| macOS | [GitHub Releases](https://github.com/Chevey339/miaohub/releases/latest) | DMG | macOS 12.0 or later, Apple silicon or Intel |
-| Windows | [GitHub Releases](https://github.com/Chevey339/miaohub/releases/latest) | Installer (`setup.exe`) or portable ZIP | Windows 10 or 11 |
-| Linux | [GitHub Releases](https://github.com/Chevey339/miaohub/releases/latest) | AppImage, DEB, RPM, tar.gz | x86_64 |
-| HarmonyOS | [miaohub-ohos](https://github.com/Chevey339/miaohub-ohos) | Maintained in a separate repository | — |
+| iOS / iPadOS | [App Store](https://apps.apple.com/us/app/miaohub/id6752122930) · [TestFlight](https://testflight.apple.com/join/erbGGykR) (beta) | App Store, or unsigned IPA in [Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | iOS 15.0 or later |
+| Android | [GitHub Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | APK (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Android 7.0 or later |
+| macOS | [GitHub Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | DMG | macOS 12.0 or later, Apple silicon or Intel |
+| Windows | [GitHub Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | Installer (`setup.exe`) or portable ZIP | Windows 10 or 11 |
+| Linux | [GitHub Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | AppImage, DEB, RPM, tar.gz | x86_64 |
+| HarmonyOS | [miaohub-ohos](https://github.com/DfzFRCVR-RC/MiaoHub-ohos) | Maintained in a separate repository | — |
 
 Linux uses the system player for video playback. Install `ffmpeg` for video covers with AppImage or tar.gz builds.
 
-The [download page](https://miaohub.psycheas.top/downloads) on the website lists the same builds.
 
 ## 🧭 Getting Started
 
@@ -146,7 +141,6 @@ The [download page](https://miaohub.psycheas.top/downloads) on the website lists
 2. **Start a conversation.** Select a model from the input bar. Turn on web search, MCP servers, tools or reasoning for the current chat from the same bar.
 3. **Let the model work with files (optional).** Open **Settings → Workspace & environment** and create a workspace, then bind it to a conversation from the chat. On Android and iOS, install the Linux environment on the same page first; the iOS environment is bundled with the app, so nothing is downloaded.
 
-The [User Guide](https://miaohub.psycheas.top/guide) (Chinese) covers providers, memory, world books and more.
 
 ## ✨ Features
 
@@ -247,7 +241,7 @@ On desktop, workspace commands run with your user account's permissions and are 
 - Android only: `python3`, `curl` and `tar`. The Gradle build downloads the PRoot binaries automatically.
 
 ```bash
-git clone https://github.com/Chevey339/miaohub.git
+git clone https://github.com/DfzFRCVR-RC/MiaoHub.git
 cd miaohub
 flutter pub get
 flutter run
@@ -265,10 +259,9 @@ dart analyze --fatal-infos lib test
 flutter test
 ```
 
-- **Bug reports and feature requests**: use the [issue templates](https://github.com/Chevey339/miaohub/issues/new/choose).
+- **Bug reports and feature requests**: use the [issue templates](https://github.com/DfzFRCVR-RC/MiaoHub/issues/new/choose).
 - **UI changes**: follow the UI guidelines in [AGENTS.md](AGENTS.md), including separate mobile and desktop layouts for new pages.
 - **Localization**: strings live in [`lib/l10n`](lib/l10n), with `app_en.arb` as the template. Run `flutter gen-l10n` after editing and commit the generated files.
-- **Questions and discussion**: join us on [Discord](https://discord.gg/Tb8DyvvV5T) or in the [QQ group](https://qm.qq.com/q/OQaXetKssC).
 
 ## 🙏 Acknowledgements
 
@@ -283,8 +276,8 @@ Full third-party notices for the sandbox components are in [`ios/sandbox/NOTICE`
 
 ## ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Chevey339/miaohub&type=Date)](https://star-history.com/#Chevey339/miaohub&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=DfzFRCVR-RC/MiaoHub&type=Date)](https://star-history.com/#DfzFRCVR-RC/MiaoHub&Date)
 
 ## 📄 License
 
-MiaoHub is licensed under the [GNU Affero General Public License v3.0](LICENSE).
+MiaoHub is licensed under the [MIT License](LICENSE).

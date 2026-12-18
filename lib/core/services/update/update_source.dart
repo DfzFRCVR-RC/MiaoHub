@@ -90,7 +90,7 @@ class UpdateSource {
     final json = kDebugMode && local.isNotEmpty
         ? jsonDecode(await File(local).readAsString()) as Map<String, dynamic>
         : await _json(
-            Uri.https('miaohub.psycheas.top', '/release.json', {
+            Uri.https('raw.githubusercontent.com', '/DfzFRCVR-RC/MiaoHub/main/release.json', {
               'miaohub': DateTime.now().millisecondsSinceEpoch.toString(),
             }),
           );

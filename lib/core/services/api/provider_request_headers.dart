@@ -3,7 +3,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../providers/settings_provider.dart';
 
-const String _openRouterAppReferer = 'https://github.com/Chevey339/miaohub';
+const String _openRouterAppReferer = 'https://github.com/DfzFRCVR-RC/MiaoHub';
 const String _openRouterAppTitle = 'MiaoHub';
 const String _openRouterAppCategories = 'general-chat';
 

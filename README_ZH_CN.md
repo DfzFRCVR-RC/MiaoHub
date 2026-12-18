@@ -9,21 +9,17 @@
 一个应用接入所有主流模型，给模型一个能真正做事的工作区，数据始终留在你自己的设备上。
 
 <p>
-  <a href="https://github.com/Chevey339/miaohub/releases/latest"><img src="https://img.shields.io/github/v/release/Chevey339/miaohub?style=flat-square&amp;label=release" alt="Latest release" /></a>
-  <a href="https://github.com/Chevey339/miaohub/releases"><img src="https://img.shields.io/github/downloads/Chevey339/miaohub/total?style=flat-square" alt="Downloads" /></a>
-  <a href="https://github.com/Chevey339/miaohub/stargazers"><img src="https://img.shields.io/github/stars/Chevey339/miaohub?style=flat-square" alt="Stars" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Chevey339/miaohub?style=flat-square" alt="License" /></a>
+  <a href="https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest"><img src="https://img.shields.io/github/v/release/DfzFRCVR-RC/MiaoHub?style=flat-square&amp;label=release" alt="Latest release" /></a>
+  <a href="https://github.com/DfzFRCVR-RC/MiaoHub/releases"><img src="https://img.shields.io/github/downloads/DfzFRCVR-RC/MiaoHub/total?style=flat-square" alt="Downloads" /></a>
+  <a href="https://github.com/DfzFRCVR-RC/MiaoHub/stargazers"><img src="https://img.shields.io/github/stars/DfzFRCVR-RC/MiaoHub?style=flat-square" alt="Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/DfzFRCVR-RC/MiaoHub?style=flat-square" alt="License" /></a>
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/built%20with-Flutter-02569B?style=flat-square&amp;logo=flutter&amp;logoColor=white" alt="Built with Flutter" /></a>
 </p>
 
 <p>
-  <a href="https://discord.gg/Tb8DyvvV5T"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Discord" /></a>
-  <a href="https://qm.qq.com/q/OQaXetKssC"><img src="https://img.shields.io/badge/QQ%20%E7%BE%A4-0366CC?style=for-the-badge&amp;logo=qq&amp;logoColor=white" alt="QQ 群" /></a>
 </p>
 
-<a href="https://trendshift.io/repositories/15452?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/15452" alt="Chevey339%2Fmiaohub | Trendshift" width="250" height="55"/></a>
 
-[官网](https://miaohub.psycheas.top) · [使用手册](https://miaohub.psycheas.top/guide) · [下载](#-下载) · [反馈问题](https://github.com/Chevey339/miaohub/issues)
 
 [English](README.md) · **简体中文**
 
@@ -117,16 +113,15 @@ MiaoHub 不只是聊天。模型可以联网搜索、调用 MCP 服务器、按�
 
 | 平台 | 获取方式 | 安装包 | 系统要求 |
 | --- | --- | --- | --- |
-| iOS / iPadOS | [App Store](https://apps.apple.com/us/app/miaohub/id6752122930) · [TestFlight](https://testflight.apple.com/join/erbGGykR)（测试版） | App Store；[Releases](https://github.com/Chevey339/miaohub/releases/latest) 另提供未签名 IPA | iOS 15.0 及以上 |
-| Android | [GitHub Releases](https://github.com/Chevey339/miaohub/releases/latest) | APK（`arm64-v8a`、`armeabi-v7a`、`x86_64`） | Android 7.0 及以上 |
-| macOS | [GitHub Releases](https://github.com/Chevey339/miaohub/releases/latest) | DMG | macOS 12.0 及以上，支持 Apple 芯片与 Intel |
-| Windows | [GitHub Releases](https://github.com/Chevey339/miaohub/releases/latest) | 安装程序（`setup.exe`）或免安装 ZIP | Windows 10 / 11 |
-| Linux | [GitHub Releases](https://github.com/Chevey339/miaohub/releases/latest) | AppImage、DEB、RPM、tar.gz | x86_64 |
-| HarmonyOS | [miaohub-ohos](https://github.com/Chevey339/miaohub-ohos) | 在独立仓库中维护 | — |
+| iOS / iPadOS | [App Store](https://apps.apple.com/us/app/miaohub/id6752122930) · [TestFlight](https://testflight.apple.com/join/erbGGykR)（测试版） | App Store；[Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) 另提供未签名 IPA | iOS 15.0 及以上 |
+| Android | [GitHub Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | APK（`arm64-v8a`、`armeabi-v7a`、`x86_64`） | Android 7.0 及以上 |
+| macOS | [GitHub Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | DMG | macOS 12.0 及以上，支持 Apple 芯片与 Intel |
+| Windows | [GitHub Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | 安装程序（`setup.exe`）或免安装 ZIP | Windows 10 / 11 |
+| Linux | [GitHub Releases](https://github.com/DfzFRCVR-RC/MiaoHub/releases/latest) | AppImage、DEB、RPM、tar.gz | x86_64 |
+| HarmonyOS | [miaohub-ohos](https://github.com/DfzFRCVR-RC/MiaoHub-ohos) | 在独立仓库中维护 | — |
 
 Linux 使用系统播放器播放视频。使用 AppImage 或 tar.gz 时，安装 `ffmpeg` 即可为视频生成封面。
 
-官网的[下载页](https://miaohub.psycheas.top/downloads)提供同样的安装包。
 
 ## 🧭 快速上手
 
@@ -134,7 +129,6 @@ Linux 使用系统播放器播放视频。使用 AppImage 或 tar.gz 时，安�
 2. **开始对话。** 在输入栏选择模型；联网搜索、MCP 服务器、工具和思维链强度也在输入栏中按对话开启。
 3. **让模型处理文件（可选）。** 打开 **设置 → 工作区与环境** 新建工作区，再在对话中绑定。Android 和 iOS 需要先在同一页面安装 Linux 环境；iOS 的环境随应用内置，无需下载。
 
-[使用手册](https://miaohub.psycheas.top/guide)详细介绍了添加模型、记忆、世界书等功能的用法。
 
 ## ✨ 功能特性
 
@@ -235,7 +229,7 @@ Linux 使用系统播放器播放视频。使用 AppImage 或 tar.gz 时，安�
 - 仅 Android：需要 `python3`、`curl` 和 `tar`。Gradle 构建时会自动下载 PRoot 二进制文件。
 
 ```bash
-git clone https://github.com/Chevey339/miaohub.git
+git clone https://github.com/DfzFRCVR-RC/MiaoHub.git
 cd miaohub
 flutter pub get
 flutter run
@@ -253,10 +247,9 @@ dart analyze --fatal-infos lib test
 flutter test
 ```
 
-- **问题反馈与功能建议**：请使用 [Issue 模板](https://github.com/Chevey339/miaohub/issues/new/choose)。
+- **问题反馈与功能建议**：请使用 [Issue 模板](https://github.com/DfzFRCVR-RC/MiaoHub/issues/new/choose)。
 - **界面改动**：遵循 [AGENTS.md](AGENTS.md) 中的 UI 规范，新页面需要分别提供手机端和桌面端布局。
 - **本地化**：文案位于 [`lib/l10n`](lib/l10n)，以 `app_en.arb` 为模板。修改后运行 `flutter gen-l10n`，并一同提交生成的文件。
-- **交流讨论**：欢迎加入 [Discord](https://discord.gg/Tb8DyvvV5T) 或 [QQ 群](https://qm.qq.com/q/OQaXetKssC)。
 
 ## 🙏 致谢
 
@@ -271,8 +264,8 @@ flutter test
 
 ## ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Chevey339/miaohub&type=Date)](https://star-history.com/#Chevey339/miaohub&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=DfzFRCVR-RC/MiaoHub&type=Date)](https://star-history.com/#DfzFRCVR-RC/MiaoHub&Date)
 
 ## 📄 许可证
 
-MiaoHub 基于 [GNU Affero General Public License v3.0](LICENSE) 开源。
+MiaoHub 基于 [MIT License](LICENSE) 开源。

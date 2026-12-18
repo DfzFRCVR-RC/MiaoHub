@@ -36,7 +36,7 @@ MiaoHub 不内置未经部署的元数据 URL。下面的文档需要由客户�
 {
   "client_id": "https://your-domain.example/miaohub/mcp-client.json",
   "client_name": "MiaoHub",
-  "client_uri": "https://github.com/Chevey339/miaohub",
+  "client_uri": "https://github.com/DfzFRCVR-RC/MiaoHub",
   "application_type": "native",
   "redirect_uris": [
     "psyche.miaohub://mcp-oauth-callback/authorize",

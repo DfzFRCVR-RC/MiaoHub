@@ -5,7 +5,7 @@ cask "kelivo" do
   version "1.3.1,80"
   sha256 "REPLACE_WITH_SHA256_OF_THE_SIGNED_DMG"
 
-  url "https://github.com/Chevey339/kelivo/releases/download/v#{version.csv.first}/Kelivo_macos_#{version.csv.first}%2B#{version.csv.second}.dmg"
+  url "https://github.com/DfzFRCVR-RC/MiaoHub/releases/download/v#{version.csv.first}/MiaoHub_macos_#{version.csv.first}%2B#{version.csv.second}.dmg"
   name "Kelivo"
   desc "Multi-platform, multi-provider LLM chat client"
   homepage "https://kelivo.psycheas.top/"

@@ -37,6 +37,7 @@ class TerminalPage extends StatefulWidget {
     this.cwd = '/workspace',
     this.title,
     this.initialSessionId,
+    this.runtimeOverride,
   });
 
   static const pinchAreaKey = ValueKey<String>('terminal-pinch');
@@ -49,6 +50,8 @@ class TerminalPage extends StatefulWidget {
   final String cwd;
   final String? title;
   final String? initialSessionId;
+  /// SSH 工作区等场景传入专用运行时；为空时用全局运行时。
+  final WorkspaceRuntime? runtimeOverride;
 
   @override
   State<TerminalPage> createState() => _TerminalPageState();
@@ -157,7 +160,8 @@ class _TerminalPageState extends State<TerminalPage> {
   }
 
   Future<void> _addSession() async {
-    final runtime = context.read<WorkspaceRuntimeProvider>().runtime;
+    final runtime = widget.runtimeOverride ??
+        context.read<WorkspaceRuntimeProvider>().runtime;
     if (runtime == null || !runtime.supportsPty) return;
     final manager = context.read<TerminalSessionManager>();
     final template = _active;
@@ -408,7 +412,8 @@ class _TerminalPageState extends State<TerminalPage> {
   }
 
   Future<void> _openSystemTerminal() async {
-    final runtime = context.read<WorkspaceRuntimeProvider>().runtime;
+    final runtime = widget.runtimeOverride ??
+        context.read<WorkspaceRuntimeProvider>().runtime;
     final hostDir = widget.hostDir ?? _active?.hostDir;
     if (runtime == null || hostDir == null || hostDir.isEmpty) {
       final l10n = AppLocalizations.of(context)!;
@@ -428,7 +433,8 @@ class _TerminalPageState extends State<TerminalPage> {
     final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final manager = context.watch<TerminalSessionManager>();
-    final runtime = context.watch<WorkspaceRuntimeProvider>().runtime;
+    final runtime = widget.runtimeOverride ??
+        context.watch<WorkspaceRuntimeProvider>().runtime;
     final supportsPty = runtime?.supportsPty ?? false;
     final session = _active;
     final hostDir = widget.hostDir ?? session?.hostDir ?? widget.cwd;

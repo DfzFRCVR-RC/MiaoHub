@@ -14,7 +14,7 @@ class UpdateRequiredScreen extends StatelessWidget {
     this.openConversionTool,
   });
 
-  static const conversionToolUrl = 'https://miaohub.psycheas.top/tools';
+  static const conversionToolUrl = 'https://github.com/DfzFRCVR-RC/MiaoHub/releases';
 
   final String diagnosticCode;
 

@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:provider/provider.dart';
 
+import 'package:MiaoHub/core/models/workspace.dart';
 import 'package:MiaoHub/core/providers/external_mounts_provider.dart';
 import 'package:MiaoHub/core/providers/workspace_provider.dart';
 import 'package:MiaoHub/core/services/chat/chat_service.dart';
 import 'package:MiaoHub/core/services/workspace/workspace_paths.dart';
 import 'package:MiaoHub/core/services/workspace/workspace_runtime.dart';
+import 'package:MiaoHub/core/services/workspace/ssh_workspace_runtime.dart';
 import 'package:MiaoHub/core/services/workspace/workspace_tools_service.dart';
 import 'package:MiaoHub/features/workspace/terminal/terminal_page.dart';
 import 'package:MiaoHub/features/workspace/terminal/terminal_session_manager.dart';
@@ -33,14 +35,14 @@ Future<void> openTerminal(
   final manager = context.read<TerminalSessionManager>();
   final externalMounts = context.read<ExternalMountsProvider?>();
 
-  final runtime = runtimeProvider.runtime;
+  final globalRuntime = runtimeProvider.runtime;
   RuntimeStatus? status;
   try {
     status = await runtimeProvider.refresh();
   } catch (_) {
     status = runtimeProvider.lastStatus;
   }
-  if (runtime == null || status == null || !status.ready) {
+  if (globalRuntime == null || status == null || !status.ready) {
     if (!context.mounted) return;
     showAppSnackBar(
       context,
@@ -135,8 +137,35 @@ Future<void> openTerminal(
 
   if (!context.mounted) return;
 
+  // SSH 工作区：使用专用 SSH runtime（真正的远程 shell），本地挂载为空。
+  WorkspaceRuntime? sshRuntime;
+  WorkspaceRuntime? effectiveRuntime = globalRuntime;
+  final targetWorkspace = boundWorkspaceId == null
+      ? null
+      : workspaceProvider.byId(boundWorkspaceId);
+  if (targetWorkspace != null && targetWorkspace.kind.isSsh && targetWorkspace.sshConfig != null) {
+    sshRuntime = SshWorkspaceRuntime(targetWorkspace.sshConfig!);
+    effectiveRuntime = sshRuntime;
+    final sshStatus = await sshRuntime.status();
+    if (!sshStatus.ready) {
+      if (!context.mounted) return;
+      showAppSnackBar(
+        context,
+        message: sshStatus.reason ?? l10n.terminalRuntimeUnavailable,
+        type: NotificationType.error,
+      );
+      return;
+    }
+    // 远端路径：cwd 用远端默认目录，不套本地 WorkspacePaths。
+    cwd = targetWorkspace.sshConfig!.defaultCwd.isEmpty
+        ? '/'
+        : targetWorkspace.sshConfig!.defaultCwd;
+    mounts = const <Mount>[];
+    hostDir = cwd;
+  }
+
   String? sessionId;
-  if (runtime.supportsPty) {
+  if (effectiveRuntime!.supportsPty) {
     final existing = manager.findReusable(
       conversationId: boundConversationId,
       workspaceId: boundWorkspaceId,
@@ -151,7 +180,7 @@ Future<void> openTerminal(
     } else {
       try {
         final session = await manager.open(
-          runtime: runtime,
+          runtime: effectiveRuntime!,
           mounts: mounts,
           cwd: cwd,
           title: title,
@@ -184,6 +213,7 @@ Future<void> openTerminal(
         cwd: cwd,
         title: title,
         initialSessionId: sessionId,
+        runtimeOverride: sshRuntime,
       ),
     ),
   );

@@ -681,16 +681,17 @@ class _HsvColorPickerState extends State<HsvColorPicker> {
   }
 }
 
-/// RikkaHub / FlClash 的 8 枚预选强调色（iOS 27 系统色），取自
-/// `PrismPalettes.defaultPrimaryColors`。点选即为自定义主题的主色。
+/// 预选强调色：沿用 RikkaHub / FlClash 的色板，按 MiaoHub 需求调整：
+/// 去掉樱桃绿，加入粉色与亮蓝（浅蓝）。点选即为自定义主题的主色。
 const List<Color> kRikkaHubPresetColors = <Color>[
   Color(0xFF007AFF), // iOSBlue
+  Color(0xFF4FC3F7), // 亮蓝 / 浅蓝
+  Color(0xFFFF80AB), // 粉色
   Color(0xFFCB30E0), // Magenta
   Color(0xFFFF2D55), // Rose
   Color(0xFFFF383C), // Red
   Color(0xFFFF8D28), // Orange
   Color(0xFFFFCC00), // Yellow
-  Color(0xFF34C759), // Green
   Color(0xFF8E8E93), // Gray
 ];
 

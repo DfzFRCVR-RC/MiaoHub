@@ -29,7 +29,7 @@ class _SponsorPageState extends State<SponsorPage> {
   Future<_SponsorData> _fetchSponsors() async {
     final ts = DateTime.now().millisecondsSinceEpoch;
     final uri = Uri.parse(
-      'https://miaohub.psycheas.top/sponsor.json?miaohub=$ts',
+      'https://raw.githubusercontent.com/DfzFRCVR-RC/MiaoHub/main/sponsor.json?ts=$ts',
     );
     try {
       final res = await http.get(uri).timeout(const Duration(seconds: 12));

@@ -11,6 +11,7 @@ import 'package:MiaoHub/core/services/sandbox/workspace_channel.dart';
 import 'package:MiaoHub/core/providers/external_mounts_provider.dart';
 import 'package:MiaoHub/core/services/sandbox/environment_dependencies.dart';
 import 'package:flutter/material.dart';
+import 'package:MiaoHub/core/services/workspace/ssh_host_key_store.dart';
 import 'package:flutter/foundation.dart'
     show debugPrint, kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'dart:async';
@@ -257,6 +258,7 @@ Future<void> main(List<String> arguments) async {
 
       try {
         WidgetsFlutterBinding.ensureInitialized();
+        registerSshHostKeyConfirmer(rootNavigatorKey);
         if (PlatformUtils.isMobile) {
           await SafeLaunchShortcut.install();
           if (SafeLaunchShortcut.takePending()) {

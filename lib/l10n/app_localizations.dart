@@ -790,7 +790,7 @@ abstract class AppLocalizations {
   /// **'Statistics'**
   String get settingsPageStatistics;
 
-  /// Settings menu item that opens the documentation website (miaohub.psycheas.top) in a browser.
+  /// Settings menu item for documentation.
   ///
   /// In en, this message translates to:
   /// **'Docs'**

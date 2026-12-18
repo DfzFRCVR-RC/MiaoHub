@@ -33,7 +33,6 @@ import '../../home/services/local_tools_service.dart';
 import 'storage_space_page.dart';
 import '../../stats/pages/stats_page.dart';
 import '../../../core/services/storage/storage_usage_service.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/haptics.dart';
 import 'package:MiaoHub/theme/app_font_weights.dart';
 import 'package:MiaoHub/theme/app_semantic_colors.dart';
@@ -430,17 +429,6 @@ class SettingsPage extends StatelessWidget {
                 },
               ),
               _iosDivider(context),
-              _iosNavRow(
-                context,
-                icon: Lucide.Library,
-                label: l10n.settingsPageDocs,
-                onTap: () async {
-                  final uri = Uri.parse('https://miaohub.psycheas.top/');
-                  if (!await launchUrl(uri, mode: LaunchMode.platformDefault)) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
-                  }
-                },
-              ),
               if (settings.requestLogEnabled ||
                   settings.flutterLogEnabled ||
                   settings.contextLogEnabled) ...[

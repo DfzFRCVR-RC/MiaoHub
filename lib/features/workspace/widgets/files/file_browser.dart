@@ -40,6 +40,18 @@ enum _FileItemAction { preview, rename, move, share, copyPath, export, delete }
 
 typedef FileMutationRunner = Future<void> Function(FileMutation mutation);
 
+/// 目录列表 runner：为空时用本地 dart:io；SSH 工作区注入远端实现。
+typedef DirectoryListRunner = Future<List<FileBrowserEntry>> Function(
+  Directory dir, {
+  required String rootPath,
+  required bool showHidden,
+  required FileBrowserSortField sort,
+  required bool ascending,
+  bool foldersFirst,
+  bool directoriesOnly,
+  String? excludePath,
+});
+
 /// AppBar actions for a page that hosts [FileBrowser] with `showToolbar: false`.
 /// Phones get sort / ＋ / ⋯; desktop keeps the full icon row.
 List<Widget> fileBrowserToolbarActions(FileBrowserState state) {
@@ -112,6 +124,7 @@ class FileBrowser extends StatefulWidget {
     this.pickDirectoryMode = false,
     this.onPickDirectory,
     this.mutationRunner,
+    this.listRunner,
     this.showToolbar = true,
     this.initialRelativePath,
     this.excludePath,
@@ -133,6 +146,7 @@ class FileBrowser extends StatefulWidget {
   final bool pickDirectoryMode;
   final ValueChanged<String>? onPickDirectory;
   final FileMutationRunner? mutationRunner;
+  final DirectoryListRunner? listRunner;
   final bool showToolbar;
   final String? initialRelativePath;
   final String? excludePath;
@@ -371,11 +385,12 @@ class FileBrowserState extends State<FileBrowser> {
         dir = Directory(p.joinAll([root, ...segments]));
       }
       if (!isCurrent()) return;
-      if (!await Directory(root).exists()) {
+      if (widget.listRunner == null && !await Directory(root).exists()) {
         throw StateError('root missing');
       }
       if (!isCurrent()) return;
-      final entries = await FileBrowserOps.listDir(
+      final list = widget.listRunner ?? FileBrowserOps.listDir;
+      final entries = await list(
         dir,
         rootPath: root,
         showHidden: _showHidden,

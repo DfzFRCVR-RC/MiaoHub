@@ -1766,17 +1766,44 @@ class SettingsProvider extends ChangeNotifier {
     }
     _backupEncryptionEnabled =
         prefs.getBool(_backupEncryptionEnabledKey) ?? false;
-    // MiaoHub：彻底清空上游预置的所有提供商，只保留唯一内置 MiaoAPI。
+    // MiaoHub：只保留唯一内置 MiaoAPI，但绝不覆盖用户已保存的数据
+    // （密钥 / 模型 / 余额设置 / 备份恢复结果）。
     // 四大 OAuth 登录模板由 OAuthProvider 管理，不受这里影响。
-    _providerConfigs.clear();
-    final miaoCfg = ProviderConfig.defaultsFor('MiaoAPI', displayName: 'MiaoAPI');
-    _providerConfigs['MiaoAPI'] = miaoCfg;
-    await prefs.setString(
-      _providerConfigsKey,
-      jsonEncode(_providerConfigs.map((k, c) => MapEntry(k, c.toJson()))),
-    );
-    _providersOrder = <String>['MiaoAPI'];
-    await prefs.setStringList(_providersOrderKey, _providersOrder);
+    final existingMiao = _providerConfigs['MiaoAPI'];
+    if (existingMiao != null) {
+      // 已有 MiaoAPI（用户填过密钥/模型/余额）：只把锁定字段规范化为默认值，
+      // 用户数据一律保留，绝不写回默认空配置。
+      final defaults = ProviderConfig.defaultsFor('MiaoAPI', displayName: 'MiaoAPI');
+      _providerConfigs['MiaoAPI'] = existingMiao.copyWith(
+        name: defaults.name,
+        baseUrl: defaults.baseUrl,
+        avatarType: defaults.avatarType,
+        avatarValue: defaults.avatarValue,
+        avatarMonochrome: defaults.avatarMonochrome,
+      );
+    }
+    if (existingMiao == null) {
+      // 首次启动（或旧版本升级）：清掉上游预置，种入干净的 MiaoAPI。
+      final keysToDrop = _providerConfigs.keys
+          .where((k) => k != 'MiaoAPI')
+          .toList();
+      for (final k in keysToDrop) {
+        _providerConfigs.remove(k);
+      }
+      _providerConfigs['MiaoAPI'] =
+          ProviderConfig.defaultsFor('MiaoAPI', displayName: 'MiaoAPI');
+      await prefs.setString(
+        _providerConfigsKey,
+        jsonEncode(_providerConfigs.map((k, c) => MapEntry(k, c.toJson()))),
+      );
+    }
+    // 顺序表：清掉不存在的旧预设 key，MiaoAPI 置顶；不改动用户配置本身。
+    final order = <String>['MiaoAPI'];
+    for (final k in _providerConfigs.keys) {
+      if (k != 'MiaoAPI' && !order.contains(k)) order.add(k);
+    }
+    _providersOrder = order;
+    await prefs.setStringList(_providersOrderKey, order);
 
     // kick off a one-time connectivity test for services (exclude local Bing)
     if (_searchAutoTestOnLaunch) {
