@@ -1344,6 +1344,19 @@ class FileBrowserState extends State<FileBrowser> {
                   color: cs.onSurface.withValues(alpha: 0.72),
                 ),
               ),
+              if (_error != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  _error.toString(),
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: cs.onSurfaceVariant,
+                  ),
+                ),
+              ],
               const SizedBox(height: 16),
               IosTileButton(
                 icon: Lucide.RefreshCw,
