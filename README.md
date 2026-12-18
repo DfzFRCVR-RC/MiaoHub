@@ -9,6 +9,9 @@
 > - 工作区新增 **SSH 工作区**类型：创建时可选本地 / 导入文件夹 / SSH；SSH 配置页支持主机、端口、用户名、密码或公私钥、允许地址白名单与执行/读写/网络权限开关。内置纯 Dart SSH 引擎（`dartssh2`），无需在工作区环境里手动下载 openssh。
 > - 移除了环境依赖里的 SSH 工具下载项。
 > - 自定义颜色：调色板新增 RikkaHub / FlClash 的 8 枚预选强调色。
+>
+> **APK 签名说明**：Release 中的 APK 使用自签证书（DN `CN=MiaoHub`，证书签名算法 `SHA256withRSA`），
+> 同时包含 v1（JAR，`META-INF/CERT.SF` + `CERT.RSA`）、v2、v3 三种签名方案。安装时直接使用即可，无需重签。
 
 <div align="center">
 
