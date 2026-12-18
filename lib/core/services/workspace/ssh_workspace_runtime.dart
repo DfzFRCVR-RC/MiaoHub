@@ -273,7 +273,7 @@ class _SshPtySession implements PtySession {
   @override
   Future<void> write(Uint8List data) async {
     _session.stdin.add(data);
-    await _session.stdin.flush();
+    await _session.flush();
   }
 
   @override
