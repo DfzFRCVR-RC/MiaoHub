@@ -4,7 +4,7 @@
 >
 > **本改版要点：**
 > - 品牌：MiaoHub，包名 `miaowu.miaohub.app`，应用图标与站点/提供商图标均取自 `miaoapi` 站点当前使用的猫耳少女图。
-> - 默认 AI 提供商**彻底清干净**：上游那一大堆预填提供商（OpenAI/Gemini/DeepSeek/ siliconflow/ 各种中转站等）全部移除，只留 **MiaoAPI**（`https://miaoapi.ciyo.kdns.fr/v1`）。走原生内置锁定：带小锁、不能删、不能改地址；但**可以填 API 密钥、拉取并选择模型**（与上游 KelivoIN 锁地址不给填密钥不同）。
+> - 默认 AI 提供商**彻底清干净**：上游那一大堆预填提供商（OpenAI/Gemini/DeepSeek/ siliconflow/ 各种中转站等）全部移除，只留 **MiaoAPI**（`https://miaoapi.ciyo.kdns.fr/v1`）。走原生内置锁定：带小锁、不能删、不能改地址；但**可以填 API 密钥、拉取并选择模型、配置余额查询**（与上游 KelivoIN 锁地址不给填密钥不同）。
 > - 四大 OAuth 账号登录模板（ChatGPT / Grok / Kimi Code / Claude）作为独立入口保留，不属于预填提供商列表。
 > - 工作区新增 **SSH 工作区**类型：创建时可选本地 / 导入文件夹 / SSH；SSH 配置页支持主机、端口、用户名、密码或公私钥、允许地址白名单与执行/读写/网络权限开关。内置纯 Dart SSH 引擎（`dartssh2`），无需在工作区环境里手动下载 openssh。
 > - 移除了环境依赖里的 SSH 工具下载项。
