@@ -23,7 +23,8 @@ class ThemePalette {
     ThemePalettes.smokyRoseId => l10n.themePaletteSmokyRose,
     ThemePalettes.terracottaId => l10n.themePaletteTerracotta,
     ThemePalettes.monochromeId => l10n.themePaletteMonochrome,
-    ThemePalettes.docThemeId => l10n.themePaletteDocument,
+    ThemePalettes.pinkId => l10n.themePalettePink,
+    ThemePalettes.lightBlueId => l10n.themePaletteLightBlue,
     _ =>
       (customName?.isNotEmpty ?? false) ? customName! : l10n.themePaletteCustom,
   };
@@ -38,7 +39,8 @@ class ThemePalettes {
   static const String smokyRoseId = 'smoky_rose';
   static const String terracottaId = 'terracotta';
   static const String monochromeId = 'monochrome';
-  static const String docThemeId = 'doc_theme';
+  static const String pinkId = 'pink';
+  static const String lightBlueId = 'light_blue';
 
   static const ThemePalette defaultPalette = ThemePalette(
     id: defaultId,
@@ -558,81 +560,45 @@ class ThemePalettes {
     ),
   );
 
-  // New: Document Theme palette based on provided spec
-  static const ThemePalette docTheme = ThemePalette(
-    id: docThemeId,
-    light: ColorScheme(
-      brightness: Brightness.light,
-      primary: Color(0xFF00B96B),
-      onPrimary: Color(0xFFFFFFFF),
-      primaryContainer: Color(0x3349E6A2),
-      onPrimaryContainer: Color(0xFF003921),
-      secondary: Color(0xFF509177),
-      onSecondary: Color(0xFFFFFFFF),
-      secondaryContainer: Color(0x33509177),
-      onSecondaryContainer: Color(0xFF003823),
-      tertiary: Color(0xFF9C96F9),
-      onTertiary: Color(0xFFFFFFFF),
-      tertiaryContainer: Color(0x339C96F9),
-      onTertiaryContainer: Color(0xFF2C122A),
-      error: Color(0xFFFF0000),
-      onError: Color(0xFFFFFFFF),
-      errorContainer: Color(0x1AFF0000),
-      onErrorContainer: Color(0xFFFF0000),
-      surface: Color(0xFFF7F7F7),
-      onSurface: Color(0xFF202020),
-      onSurfaceVariant: Color(0xFF646464),
-      outline: Color(0x1A000000),
-      outlineVariant: Color(0xFF000000),
-      shadow: Color(0xFF000000),
-      scrim: Color(0xFF000000),
-      inverseSurface: Color(0xFF121213),
-      onInverseSurface: Color(0xFFF9F9F9),
-      inversePrimary: Color(0xFF00B96B),
-      surfaceTint: Color(0xFF00B96B),
-    ),
-    dark: ColorScheme(
-      brightness: Brightness.dark,
-      primary: Color(0xFF00B96B),
-      onPrimary: Color(0xFFFFFFFF),
-      primaryContainer: Color(0x3300B96B),
-      onPrimaryContainer: Color(0xFF003921),
-      secondary: Color(0xFFB4D7C6),
-      onSecondary: Color(0xFF204D39),
-      secondaryContainer: Color(0x33B4D7C6),
-      onSecondaryContainer: Color(0xFF0B3A27),
-      tertiary: Color(0xFFB5AFFD),
-      onTertiary: Color(0xFF000000),
-      tertiaryContainer: Color(0x33B5AFFD),
-      onTertiaryContainer: Color(0xFF2D0D35),
-      error: Color(0xFFFF0000),
-      onError: Color(0xFFFFFFFF),
-      errorContainer: Color(0x1AFF0000),
-      onErrorContainer: Color(0xFFFF0000),
-      surface: Color(0xFF121213),
-      onSurface: Color(0xFFF9F9F9),
-      onSurfaceVariant: Color(0xFFCECECE),
-      outline: Color(0x1A000000),
-      outlineVariant: Color(0xFFFFFFFF),
-      shadow: Color(0xFF000000),
-      scrim: Color(0xFF000000),
-      inverseSurface: Color(0xFFF7F7F7),
-      onInverseSurface: Color(0xFF202020),
-      inversePrimary: Color(0xFF00B96B),
-      surfaceTint: Color(0xFF00B96B),
-    ),
-  );
-  static const List<ThemePalette> all = <ThemePalette>[
+
+  static final List<ThemePalette> all = <ThemePalette>[
     defaultPalette,
     blue,
     green,
     purple,
+    pink,
+    lightBlue,
     yellow,
     smokyRose,
     terracotta,
     monochrome,
-    docTheme,
   ];
+
+  /// 粉色主题（由种子色生成亮/暗两套 ColorScheme）。
+  static final ThemePalette pink = ThemePalette(
+    id: pinkId,
+    light: ColorScheme.fromSeed(
+      seedColor: const Color(0xFFFF80AB),
+      brightness: Brightness.light,
+    ),
+    dark: ColorScheme.fromSeed(
+      seedColor: const Color(0xFFFF80AB),
+      brightness: Brightness.dark,
+    ),
+  );
+
+  /// 亮蓝（浅蓝）主题。
+  static final ThemePalette lightBlue = ThemePalette(
+    id: lightBlueId,
+    light: ColorScheme.fromSeed(
+      seedColor: const Color(0xFF4FC3F7),
+      brightness: Brightness.light,
+    ),
+    dark: ColorScheme.fromSeed(
+      seedColor: const Color(0xFF4FC3F7),
+      brightness: Brightness.dark,
+    ),
+  );
 
   /// Id of the user-customized palette (built at runtime from the selected
   /// [CustomTheme] — see theme/custom_theme.dart — not part of [all]).

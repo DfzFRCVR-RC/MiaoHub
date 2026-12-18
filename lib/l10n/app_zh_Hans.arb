@@ -6526,7 +6526,8 @@
   "themePaletteSmokyRose": "暮霭玫",
   "themePaletteTerracotta": "陶砂红",
   "themePaletteMonochrome": "纸墨灰",
-  "themePaletteDocument": "樱桃绿",
+  "themePalettePink": "甜心粉",
+  "themePaletteLightBlue": "晴空蓝",
   "themePaletteCustom": "自定义",
   "@sideDrawerDeleteConfirmContent": {
     "placeholders": {

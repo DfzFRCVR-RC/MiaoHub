@@ -255,6 +255,7 @@ flutter:
       platforms: [windows]
     - assets/app_icon.png
     - assets/app_icon.ico
+    - assets/images/
     - assets/icon_mac.png
     - assets/mermaid.min.js
     - assets/html/mark.html

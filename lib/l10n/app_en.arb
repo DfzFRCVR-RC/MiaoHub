@@ -9295,12 +9295,10 @@
     "description": "Display name of the Terracotta Clay color palette in appearance settings; translate as a short palette name, not a command."
   },
   "themePaletteMonochrome": "Frost Gray",
+  "themePalettePink": "Sweet Pink",
+  "themePaletteLightBlue": "Sky Blue",
   "@themePaletteMonochrome": {
     "description": "Display name of the Frost Gray color palette in appearance settings; translate as a short palette name, not a command."
-  },
-  "themePaletteDocument": "Verdant Mint",
-  "@themePaletteDocument": {
-    "description": "Display name of the Verdant Mint color palette in appearance settings; translate as a short palette name, not a command."
   },
   "themePaletteCustom": "Custom",
   "@themePaletteCustom": {

@@ -542,10 +542,6 @@ Future<void> _showSponsorDesktopDialog(BuildContext context) async {
   final cs = Theme.of(context).colorScheme;
   final l10n = AppLocalizations.of(context)!;
   final isDark = Theme.of(context).brightness == Brightness.dark;
-  const afdianUrl = 'https://afdian.com/a/miaohub';
-  final wechatQrUrl = isDark
-      ? 'https://c.img.dasctf.com/LightPicture/2025/10/ee10ae78acbd01f3.png'
-      : 'https://c.img.dasctf.com/LightPicture/2025/10/6ba60ac0f2f8e2b4.png';
 
   Future<void> open(String url) async {
     final uri = Uri.parse(url);
@@ -599,27 +595,7 @@ Future<void> _showSponsorDesktopDialog(BuildContext context) async {
                 ),
                 const SizedBox(height: 8),
 
-                // Methods card
-                _DeskCard(
-                  title: l10n.sponsorPageMethodsSectionTitle,
-                  children: [
-                    _DeskNavRow(
-                      icon: lucide.Lucide.Heart,
-                      label: l10n.sponsorPageAfdianTitle,
-                      onTap: () => open(afdianUrl),
-                    ),
-                    const _DeskRowDivider(),
-                    _DeskNavRow(
-                      icon: lucide.Lucide.Link,
-                      label: l10n.sponsorPageWeChatTitle,
-                      onTap: () => open(wechatQrUrl),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 12),
-
-                // WeChat QR preview card (inline)
+                // Sponsor QR card (inline)
                 _DeskCard(
                   title: l10n.sponsorPageWeChatTitle,
                   children: [
@@ -639,21 +615,11 @@ Future<void> _showSponsorDesktopDialog(BuildContext context) async {
                             ),
                           ),
                           clipBehavior: Clip.antiAlias,
-                          child: Image.network(
-                            wechatQrUrl,
+                          child: Image.asset(
+                            'assets/images/sponsor_qr.png',
                             width: 220,
                             height: 220,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => Container(
-                              width: 220,
-                              height: 220,
-                              color: cs.surface,
-                              alignment: Alignment.center,
-                              child: Icon(
-                                lucide.Lucide.ImageOff,
-                                color: cs.onSurface.withValues(alpha: 0.5),
-                              ),
-                            ),
                           ),
                         ),
                       ),
