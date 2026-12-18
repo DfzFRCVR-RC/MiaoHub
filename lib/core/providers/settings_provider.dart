@@ -3854,6 +3854,15 @@ class SettingsProvider extends ChangeNotifier {
         models: config.models,
         disabledModels: config.disabledModels,
         modelOverrides: config.modelOverrides,
+        // 余额查询配置属于用户可用设置，必须保留，否则查询时报 "Balance query is disabled"。
+        balanceEnabled: config.balanceEnabled,
+        balanceApiPath: config.balanceApiPath,
+        balanceResultPath: config.balanceResultPath,
+        balanceMethod: config.balanceMethod,
+        balanceHeaders: config.balanceHeaders,
+        balanceBody: config.balanceBody,
+        balanceRefreshInterval: config.balanceRefreshInterval,
+        balanceRefreshOnReply: config.balanceRefreshOnReply,
       );
     }
     _pendingProviderSaves++;
